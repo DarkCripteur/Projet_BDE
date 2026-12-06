@@ -1,0 +1,9 @@
+# Version de depart (Fustel). Installer avec : pip install -r requirements.txt
+Django>=5.2,<5.3
+psycopg[binary]
+django-environ
+
+# A ajouter plus tard, quand la fonctionnalite en a besoin :
+# Pillow          (logos des listes)       -> Mame Awa
+# openpyxl        (import Excel)           -> Samir
+# reportlab       (export PDF)             -> Fustel
