@@ -28,7 +28,7 @@ INSTALLED_APPS = [
 
 # Samir active cette ligne quand le modele Utilisateur existe
 # (avant la premiere migration) :
-# AUTH_USER_MODEL = "comptes.Utilisateur"
+AUTH_USER_MODEL = "comptes.Utilisateur"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
