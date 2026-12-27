@@ -1,7 +1,10 @@
-from django.urls import path  # noqa: F401
+from django.urls import path
+
+from . import views
 
 app_name = "elections"
 
 urlpatterns = [
-    # Les chemins de l'application elections seront ajoutes ici (Samir).
+    path("", views.ElectionListView.as_view(), name="liste"),
+    path("creer/", views.ElectionCreateView.as_view(), name="creer"),
 ]
