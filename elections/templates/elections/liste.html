@@ -10,7 +10,9 @@
 <ul class="list-group">
   {% for e in elections %}
     <li class="list-group-item d-flex justify-content-between">
-      <span>{{ e.titre }} ({{ e.annee_universitaire }})</span>
+      <span>{{ e.titre }} ({{ e.annee_universitaire }})
+        <a href="{% url 'elections:importer' e.pk %}" class="ms-2 small">Importer les étudiants</a>
+      </span>
       <span class="badge bg-secondary">{{ e.get_statut_display }}</span>
     </li>
   {% empty %}

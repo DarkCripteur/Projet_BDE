@@ -24,3 +24,7 @@ class ElectionForm(forms.ModelForm):
         if dv and fv and fv <= dv:
             raise forms.ValidationError("La fin du vote doit être après son début.")
         return d
+
+
+class ImportForm(forms.Form):
+    fichier = forms.FileField(label="Fichier des étudiants (.csv ou .xlsx)")

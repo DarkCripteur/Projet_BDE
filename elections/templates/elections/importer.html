@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Importer les étudiants{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Importer les électeurs : {{ election.titre }}</h1>
+
+{% if bilan %}
+  <div class="alert alert-success">
+    {{ bilan.crees }} compte(s) créé(s), {{ bilan.inscrits }} inscription(s) ajoutée(s),
+    {{ bilan.deja_inscrits }} déjà inscrit(s).
+  </div>
+  {% if bilan.erreurs %}
+    <div class="alert alert-warning">
+      <strong>Lignes ignorées :</strong>
+      <ul class="mb-0">{% for e in bilan.erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Importer</button>
+  <a href="{% url 'elections:liste' %}" class="btn btn-link">Retour</a>
+</form>
+{% endblock %}
