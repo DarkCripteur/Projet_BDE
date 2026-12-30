@@ -1,7 +1,12 @@
-from django.urls import path  # noqa: F401
+"""Adresses qui commencent par /vote/."""
+
+from django.urls import path
+
+from . import views
 
 app_name = "vote"
 
 urlpatterns = [
-    # Les chemins de l'application vote seront ajoutes ici (Mame Awa).
+    path("", views.voter, name="voter"),
+    path("confirmation/", views.confirmation, name="confirmation"),
 ]

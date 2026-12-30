@@ -1,0 +1,10 @@
+{# Bandeau d'une liste : logo, nom et slogan. #}
+{% load static %}
+<section class="banniere affiche-liste">
+    <img src="{% static 'images/facade.webp' %}" alt="">
+    {% include "includes/embleme.html" with liste=candidature %}
+    <div>
+        <h1>{{ candidature.nom_liste }}</h1>
+        <p>{{ candidature.slogan }}</p>
+    </div>
+</section>

@@ -1,0 +1,29 @@
+{# Tableau des voix, commun a la page publique et au depouillement. #}
+<div class="table-responsive">
+    <table class="tableau">
+        <thead>
+            <tr><th>Liste candidate</th><th class="nombre">Voix</th><th class="nombre">% des bulletins</th></tr>
+        </thead>
+        <tbody>
+            {% for liste in listes %}
+                <tr>
+                    <td>{% if avec_reperes %}<span class="repere" style="background: {{ liste.couleur }}"></span>{% endif %}{% if liste.en_tete %}<strong>{{ liste.nom }}</strong>{% else %}{{ liste.nom }}{% endif %}</td>
+                    <td class="nombre" data-label="Voix">{{ liste.voix }}</td>
+                    <td class="nombre" data-label="% des bulletins">{{ liste.pourcentage|floatformat:2 }} %</td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <td>{% if avec_reperes %}<span class="repere" style="background: silver"></span>{% endif %}Votes blancs</td>
+                <td class="nombre" data-label="Voix">{{ total_blancs }}</td>
+                <td class="nombre" data-label="% des bulletins">{{ pourcentage_blancs|floatformat:2 }} %</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td><strong>Total des bulletins</strong></td>
+                <td class="nombre" data-label="Bulletins"><strong>{{ total_bulletins }}</strong></td>
+                <td class="case-vide"></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

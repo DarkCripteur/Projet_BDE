@@ -1,0 +1,13 @@
+{# Message affiche apres l'envoi du lien. #}
+{% extends "base_public.html" %}
+
+{% block title %}E-mail envoye{% endblock %}
+
+{% block content %}
+<div class="vide">
+    <i class="bi bi-envelope-check"></i>
+    <h1>Verifiez votre boite e-mail</h1>
+    <p>Si un compte utilise cette adresse, le lien vient de lui etre envoye. Pensez a regarder les courriers indesirables.</p>
+    <a class="btn btn-primary" href="{% url 'comptes:connexion' %}">Retour a la connexion</a>
+</div>
+{% endblock %}

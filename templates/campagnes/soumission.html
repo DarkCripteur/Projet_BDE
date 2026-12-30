@@ -1,0 +1,54 @@
+{# Envoi du dossier a l'administration. Vue : soumission. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Soumission et validation{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-send"></i>
+    <div>
+        <h1>Soumission et validation</h1>
+        <p>Envoyez votre dossier a l'administration.</p>
+    </div>
+</div>
+
+<section class="card"><div class="card-body">
+    <ol class="parcours">
+        <li class="passee">Preparation</li>
+        <li class="{% if est_soumis %}passee{% elif est_complet %}actuelle{% endif %}">Soumission</li>
+        <li class="{% if est_valide %}passee{% elif est_soumis %}actuelle{% endif %}">En attente</li>
+        <li class="{% if est_valide %}actuelle{% endif %}">Validation</li>
+    </ol>
+
+    <ul class="verifications mb-4">
+        {% for etape in progression.etapes|slice:":3" %}
+            <li class="{% if etape.faite %}faite{% endif %}">
+                <i class="bi bi-{% if etape.faite %}check-circle-fill{% else %}circle{% endif %}"></i>
+                <span>{{ etape.nom }}</span><span>{% if etape.faite %}Complet{% else %}A completer{% endif %}</span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <dl class="chiffres-cles mb-4">
+        <div><dt>Liste</dt><dd class="fs-5">{{ candidature.get_statut_display }}</dd></div>
+        <div><dt>Programme</dt><dd class="fs-5">{{ programme.get_statut_validation_display }}</dd></div>
+    </dl>
+
+    {% if est_valide %}
+        <div class="info info-reussite"><i class="bi bi-check-circle"></i><p>Votre liste et votre programme sont valides. Les etudiants peuvent les consulter pendant la campagne.</p></div>
+    {% elif est_soumis %}
+        <div class="info"><i class="bi bi-hourglass-split"></i><p>Votre dossier est entre les mains de l'administration. Sa reponse apparaitra dans l'historique.</p></div>
+    {% elif not candidature.election.est_modifiable %}
+        <div class="info info-attention"><i class="bi bi-lock"></i><p>Le vote est ouvert ou termine : le dossier ne peut plus etre soumis.</p></div>
+    {% elif est_complet %}
+        <div class="info mb-4"><i class="bi bi-info-circle"></i><p>Votre dossier est pret. Cliquez sur le bouton ci-dessous pour le transmettre a l'administration.</p></div>
+        <form method="post" class="text-center">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-send"></i> Soumettre mon dossier</button>
+        </form>
+    {% else %}
+        <div class="info info-attention"><i class="bi bi-pencil"></i><p>Completez les elements manquants pour pouvoir soumettre votre dossier.</p></div>
+        <div class="text-center mt-4"><button type="button" class="btn btn-primary btn-lg" disabled><i class="bi bi-send"></i> Soumettre mon dossier</button></div>
+    {% endif %}
+</div></section>
+{% endblock %}

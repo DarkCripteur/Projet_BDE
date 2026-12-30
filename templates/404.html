@@ -1,0 +1,13 @@
+{# Erreur 404 : adresse introuvable. #}
+{% extends "base_public.html" %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block content %}
+<div class="vide">
+    <i class="bi bi-compass"></i>
+    <h1>Page introuvable</h1>
+    <p>L'adresse est incorrecte, ou la page a ete deplacee.</p>
+    <a class="btn btn-primary" href="{% url 'accueil' %}">Retour a l'accueil</a>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{# Tous les programmes valides. Vue : liste_programmes. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Programmes{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-book"></i>
+    <div>
+        <h1>Programmes</h1>
+        <p>Les propositions validees de chaque liste.</p>
+    </div>
+</div>
+
+{% include "campagnes/_onglets.html" with page="programmes" %}
+<div class="row g-4">
+    {% for c in candidatures %}
+        <div class="col-md-6">
+            <article class="card h-100"><div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    {% include "includes/embleme.html" with liste=c taille="embleme-petit" %}
+                    <div><h2 class="mb-1">{{ c.nom_liste }}</h2><span class="discret">{{ c.slogan }}</span></div>
+                </div>
+                <p>{{ c.programme.resume|truncatewords:32 }}</p>
+                <a class="btn btn-primary align-self-start mt-auto" href="{% url 'campagnes:programme' c.pk %}">Lire le programme <i class="bi bi-arrow-right"></i></a>
+            </div></article>
+        </div>
+    {% empty %}
+        <div class="col-12"><div class="card"><div class="vide">
+            <i class="bi bi-book"></i>
+            <h2>Aucun programme publie</h2>
+            <p>Un programme est visible apres sa validation par l'administration.</p>
+        </div></div></div>
+    {% endfor %}
+</div>
+{% endblock %}

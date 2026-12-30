@@ -1,5 +1,99 @@
-{% extends "base.html" %}
-{% block content %}
-  <h1 class="h3">BDE-Vote</h1>
-  <p>Le projet est installe et fonctionne.</p>
+{# Accueil du site public. Vue : accueil (config/views.py). #}
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Elections du Bureau des Etudiants{% endblock %}
+
+{% block pleine_largeur %}
+<section class="banniere banniere-accueil">
+    <img src="{% static 'images/accueil.webp' %}" alt="">
+    <div class="container">
+        <span class="surtitre">Bureau des Etudiants</span>
+        <h1>Construire ensemble la <em>vie etudiante.</em></h1>
+        <p class="my-4">
+            Le Bureau des Etudiants est un espace de representation, de dialogue
+            et d'engagement au service de la communaute etudiante.
+        </p>
+        <div class="actions">
+            <a class="btn btn-light btn-lg" href="{% url 'a_propos' %}">Decouvrir le BDE <i class="bi bi-arrow-right"></i></a>
+            <a class="btn btn-outline-light btn-lg" href="{% url 'missions' %}">Nos missions</a>
+        </div>
+    </div>
+</section>
+
+<section class="partie">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="titre-souligne">Une communaute, une voix, un engagement.</h2>
+            <p class="mt-4 mx-auto" style="max-width: 34rem">
+                Le BDE est au coeur de la vie etudiante. Il represente, rassemble
+                et accompagne les etudiants au quotidien.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body atout">
+                    <span class="pastille"><i class="bi bi-people"></i></span>
+                    <div>
+                        <h3>Representer</h3>
+                        <p>Faire entendre les preoccupations et les propositions des etudiants.</p>
+                        <a href="{% url 'missions' %}#representation">En savoir plus</a>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body atout">
+                    <span class="pastille"><i class="bi bi-heart"></i></span>
+                    <div>
+                        <h3>Rassembler</h3>
+                        <p>Favoriser les echanges et renforcer les liens entre etudiants.</p>
+                        <a href="{% url 'missions' %}#cohesion">En savoir plus</a>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body atout">
+                    <span class="pastille"><i class="bi bi-lightbulb"></i></span>
+                    <div>
+                        <h3>Agir</h3>
+                        <p>Encourager les initiatives qui contribuent a la vie etudiante.</p>
+                        <a href="{% url 'missions' %}#initiatives">En savoir plus</a>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="partie scene-vote">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">{% include "includes/urne.html" %}</div>
+            <div class="col-lg-6">
+                <h2 class="titre-souligne">Un vote en ligne, unique et secret</h2>
+                <dl class="mt-4 mb-0">
+                    <dt>Reserve aux inscrits</dt>
+                    <dd class="mb-3">Seuls les etudiants inscrits sur la liste electorale peuvent voter.</dd>
+                    <dt>Une seule fois</dt>
+                    <dd class="mb-3">Chaque etudiant vote une fois, pour une liste ou blanc. Son vote est definitif.</dd>
+                    <dt>Secret</dt>
+                    <dd class="mb-3">Le systeme sait qui a vote et compte les bulletins a part. Rien ne relie les deux.</dd>
+                    <dt>Aucun chiffre avant la fin</dt>
+                    <dd class="mb-0">Les resultats restent invisibles jusqu'a la cloture du vote.</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="partie">
+    <div class="container">
+        <div class="appel banniere">
+            <img src="{% static 'images/ensemble.webp' %}" alt="">
+            <h2>Ensemble, faisons vivre notre communaute.</h2>
+            <p class="my-3">Participez a la vie democratique de votre etablissement et contribuez a la representation etudiante.</p>
+            <a class="btn btn-light" href="{% url 'mon_espace' %}">Acceder a mon espace <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -1,0 +1,6 @@
+{# Un lien de menu. « debut » le garde colore sur les pages de la meme rubrique. #}
+<li>
+    <a href="{{ adresse }}" title="{{ texte }}" {% if request.path == adresse or debut and adresse in request.path %}aria-current="page"{% endif %}>
+        <i class="bi bi-{{ icone }}"></i><span>{{ texte }}</span>
+    </a>
+</li>

@@ -1,16 +1,54 @@
+{# Page de connexion. Vue : ConnexionView (comptes/views.py). #}
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Connexion{% endblock %}
 
-{% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <h1 class="h4 mb-3">Connexion</h1>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn btn-primary w-100">Se connecter</button>
-    </form>
-  </div>
-</div>
+{% block corps %}
+<main id="contenu" class="connexion">
+    <section class="connexion-decor">
+        <img class="photo-fond" src="{% static 'images/connexion.webp' %}" alt="">
+        <a href="{% url 'accueil' %}"><img class="logo-ecole" src="{% static 'images/logo-dit-blanc.png' %}" alt="Dakar Institute of Technology, l'ecole de l'Intelligence Artificielle"></a>
+        <div class="connexion-texte">
+            <p class="accroche">Votre voix construit la vie etudiante.</p>
+            <ul>
+                <li><i class="bi bi-shield-lock"></i><span><strong>Vote secret</strong>Rien ne relie votre nom a votre bulletin.</span></li>
+                <li><i class="bi bi-person-check"></i><span><strong>Une personne, une voix</strong>Chaque etudiant inscrit vote une seule fois.</span></li>
+                <li><i class="bi bi-bar-chart"></i><span><strong>Resultats officiels</strong>Ils sont publies apres la cloture du vote.</span></li>
+            </ul>
+        </div>
+        <p class="connexion-pied">© {% now "Y" %} Dakar Institute of Technology</p>
+    </section>
+
+    <section class="connexion-formulaire">
+        <div class="connexion-carte">
+            <div class="text-center mb-4">
+                <img class="logo-connexion" src="{% static 'images/logo-dit-marine.png' %}" alt="Dakar Institute of Technology">
+                <h1 class="mt-3 mb-1">BDE-Vote</h1>
+                <p class="mb-0">Connexion a votre compte</p>
+            </div>
+            {% include "includes/messages.html" %}
+            {% for erreur in form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endfor %}
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="champ champ-icone">
+                    {{ form.username.label_tag }}
+                    <i class="bi bi-person-fill"></i>{{ form.username }}
+                </div>
+                <div class="champ champ-icone">
+                    {{ form.password.label_tag }}
+                    <i class="bi bi-lock-fill"></i>{{ form.password }}
+                </div>
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-4">
+                    <label class="d-flex align-items-center gap-2">{{ form.se_souvenir }} Se souvenir de moi</label>
+                    <a href="{% url 'comptes:oubli' %}">Mot de passe oublie ?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100"><i class="bi bi-box-arrow-in-right"></i> Se connecter</button>
+            </form>
+            <p class="text-center mt-4 mb-0"><a href="{% url 'accueil' %}">Retour au site</a></p>
+        </div>
+    </section>
+</main>
 {% endblock %}

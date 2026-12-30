@@ -1,0 +1,51 @@
+{# Tableau de bord du directeur. Vue : tableau_bord. #}
+{% extends "base_espace.html" %}
+{% load static %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<section class="accueil-espace accueil-photo mb-4">
+    <img src="{% static 'images/directeur.webp' %}" alt="">
+    <div>
+        <h1>Bonjour, {{ user.nom_affiche }}</h1>
+        <p class="mt-2">
+            {% if candidature.election.est_modifiable %}Preparez votre dossier et soumettez-le avant l'ouverture du vote.
+            {% else %}Le vote est ouvert ou termine : votre dossier ne change plus.{% endif %}
+        </p>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="card card-body mesure"><i class="bi bi-people"></i><strong>{{ nb_membres }}</strong><span>Membre{{ nb_membres|pluralize }}</span></div></div>
+    <div class="col-6 col-xl-3"><div class="card card-body mesure"><i class="bi bi-calendar-event"></i><strong>{{ candidature.election.debut_vote|date:"j M Y" }}</strong><span>Date limite</span></div></div>
+    <div class="col-6 col-xl-3"><div class="card card-body mesure"><i class="bi bi-card-heading"></i><strong>{{ candidature.get_statut_display }}</strong><span>Etat de la liste</span></div></div>
+    <div class="col-6 col-xl-3"><div class="card card-body mesure"><i class="bi bi-book"></i><strong>{{ programme.get_statut_validation_display }}</strong><span>Etat du programme</span></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-5">
+        <section class="card h-100"><div class="card-body">
+            <h2>Progression de votre dossier</h2>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+                <div class="anneau chiffres" style="--part: {{ progression.pourcentage }}">{{ progression.pourcentage }} %</div>
+                <ul class="verifications">
+                    {% for etape in progression.etapes %}
+                        <li class="{% if etape.faite %}faite{% endif %}">
+                            <i class="bi bi-{% if etape.faite %}check-circle-fill{% else %}circle{% endif %}"></i>
+                            <span>{{ etape.nom }}<span class="visually-hidden">{% if etape.faite %}, fait{% else %}, a faire{% endif %}</span></span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <a class="btn btn-primary mt-4" href="{% url 'campagnes:soumission' %}"><i class="bi bi-send"></i> Suivre ma soumission</a>
+        </div></section>
+    </div>
+    <div class="col-xl-7">
+        <section class="card h-100"><div class="card-body">
+            <div class="d-flex justify-content-between"><h2>Dernieres notifications</h2><a href="{% url 'campagnes:historique' %}">Voir tout</a></div>
+            {% include "campagnes/_suivi.html" %}
+        </div></section>
+    </div>
+</div>
+{% endblock %}

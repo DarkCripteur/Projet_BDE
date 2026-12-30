@@ -1,0 +1,4 @@
+{# Messages de reussite ou d'erreur envoyes par les vues. #}
+{% for message in messages %}
+    <div class="alert alert-{{ message.tags }}" role="status">{{ message }}</div>
+{% endfor %}

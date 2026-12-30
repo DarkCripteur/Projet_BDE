@@ -1,0 +1,27 @@
+{# Liste des resultats publies. Vue : liste_resultats. #}
+{% extends user.is_authenticated|yesno:"base_espace.html,base_public.html" %}
+
+{% block title %}Resultats des elections{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-bar-chart"></i>
+    <div><h1>Resultats des elections</h1><p>Les resultats officiels publies par l'administration.</p></div>
+</div>
+<div class="d-grid gap-3">
+    {% for publication in publications %}
+        <a class="card card-body raccourci flex-row" href="{% url 'resultats:publics' publication.election.pk %}">
+            <span class="pastille"><i class="bi bi-trophy"></i></span>
+            <span class="flex-grow-1"><strong>{{ publication.election.titre }} {{ publication.election.annee_universitaire }}</strong>
+                <small>Publies le {{ publication.date_publication|date:"j F Y" }}</small></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    {% empty %}
+        <div class="card"><div class="vide">
+            <i class="bi bi-bar-chart"></i>
+            <h2>Aucun resultat publie</h2>
+            <p>Les resultats apparaitront ici apres la cloture du vote et leur publication par l'administration.</p>
+        </div></div>
+    {% endfor %}
+</div>
+{% endblock %}

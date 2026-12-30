@@ -1,0 +1,18 @@
+{# Modifier un membre. Vue : membre_modifier. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Modifier un membre{% endblock %}
+
+{% block content %}
+<a href="{% url 'campagnes:membres' %}" class="retour"><i class="bi bi-arrow-left"></i> Gestion des membres</a>
+<h1 class="mb-4">Modifier un membre</h1>
+{% include "campagnes/_avertissement.html" with statut=candidature.statut libelle=candidature.get_statut_display %}
+<form method="post" class="card" style="max-width: 36rem"><div class="card-body">
+    {% csrf_token %}
+    {% include "includes/formulaire.html" %}
+    <div class="actions">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Enregistrer</button>
+        <a class="btn btn-outline-primary" href="{% url 'campagnes:membres' %}">Annuler</a>
+    </div>
+</div></form>
+{% endblock %}

@@ -1,0 +1,65 @@
+{# Mon profil. Vue : profil (comptes/views.py). #}
+{% extends "base_espace.html" %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-person"></i>
+    <div>
+        <h1>Mon profil</h1>
+        <p>Vos informations personnelles.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="card h-100"><div class="card-body text-center">
+            <span class="avatar avatar-grand mx-auto mb-3" aria-hidden="true">{{ user.initiales }}</span>
+            <h2 class="mb-2">{{ user.nom_affiche }}</h2>
+            <span class="statut">{{ user.get_role_display }}</span>
+            <dl class="mt-4 mb-4 text-start">
+                <dt>Matricule</dt><dd>{{ user.matricule|default:"Non renseigne" }}</dd>
+                <dt>Filiere</dt><dd class="mb-0">{{ user.filiere|default:"Non renseignee" }}</dd>
+            </dl>
+            <a class="btn btn-outline-primary w-100" href="{% url 'comptes:mot_de_passe' %}"><i class="bi bi-key"></i> Changer mon mot de passe</a>
+        </div></section>
+    </div>
+    <div class="col-lg-8">
+        <form method="post" class="card h-100"><div class="card-body">
+            {% csrf_token %}
+            {% include "includes/formulaire.html" %}
+            {% if user.est_etudiant %}<p class="discret">Votre nom vient de la liste des etudiants. Pour le corriger, contactez l'administration.</p>{% endif %}
+            <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Mettre a jour le profil</button>
+        </div></form>
+    </div>
+</div>
+
+{# Sur telephone, l'etudiant n'a pas de barre laterale. #}
+{% if user.est_etudiant %}
+<form method="post" action="{% url 'comptes:deconnexion' %}" class="sur-mobile mt-4">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-box-arrow-right"></i> Deconnexion</button>
+</form>
+{% endif %}
+
+{% if inscriptions %}
+<section class="card mt-4"><div class="card-body">
+    <h2>Mes participations</h2>
+    <div class="table-responsive">
+        <table class="tableau">
+            <thead><tr><th>Election</th><th>Statut</th><th>Ma participation</th></tr></thead>
+            <tbody>
+                {% for inscription in inscriptions %}
+                    <tr>
+                        <td>{{ inscription.election.titre }} {{ inscription.election.annee_universitaire }}</td>
+                        <td data-label="Statut">{% include "includes/statut.html" with election=inscription.election %}</td>
+                        <td data-label="Ma participation">{% if inscription.a_vote %}A vote{% elif inscription.election.est_depouillable %}N'a pas vote{% else %}Pas encore vote{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div></section>
+{% endif %}
+{% endblock %}

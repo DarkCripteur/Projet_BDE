@@ -1,0 +1,10 @@
+{# Fenetre de confirmation. Elle s'ouvre avec un bouton popovertarget="id". #}
+<div popover id="{{ id }}" class="fenetre" role="dialog" aria-labelledby="{{ id }}-titre">
+    <h2 id="{{ id }}-titre">{{ titre }}</h2>
+    <p>{{ texte }}</p>
+    <form method="post" action="{{ action }}" class="actions">
+        {% csrf_token %}
+        <button type="submit" class="btn {{ style|default:'btn-primary' }}">{{ bouton }}</button>
+        <button type="button" class="btn btn-outline-primary" popovertarget="{{ id }}" popovertargetaction="hide">Annuler</button>
+    </form>
+</div>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{# Pages de presentation, ouvertes a tous. #}
+
+{% block corps %}
+{# Le menu est horizontal sur PC. Sur telephone, c'est un panneau (attribut popover). #}
+<header class="barre">
+    <div class="container">
+        {% include "includes/marque.html" with logo="images/logo-dit-marine.png" %}
+        <button type="button" class="bouton-menu" popovertarget="menu-site" aria-label="Ouvrir le menu"><i class="bi bi-list"></i></button>
+        <nav popover id="menu-site" class="menu-site" aria-label="Navigation principale">
+            <button type="button" class="fermer" popovertarget="menu-site" popovertargetaction="hide" aria-label="Fermer le menu"><i class="bi bi-x-lg"></i></button>
+            <ul>
+                {% url 'accueil' as adresse %}{% include "includes/lien_menu.html" with icone="house-door" texte="Accueil" %}
+                {% url 'a_propos' as adresse %}{% include "includes/lien_menu.html" with icone="info-circle" texte="A propos" %}
+                {% url 'missions' as adresse %}{% include "includes/lien_menu.html" with icone="bullseye" texte="Nos missions" %}
+                {% url 'resultats:liste' as adresse %}{% include "includes/lien_menu.html" with icone="bar-chart" texte="Resultats" %}
+            </ul>
+            {% if user.is_authenticated %}
+                <a class="btn btn-primary" href="{% url 'mon_espace' %}"><i class="bi bi-person"></i> Mon espace</a>
+            {% else %}
+                <a class="btn btn-primary" href="{% url 'comptes:connexion' %}"><i class="bi bi-box-arrow-in-right"></i> Connexion</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main id="contenu">
+    {% block pleine_largeur %}
+        <div class="container py-5">
+            {% include "includes/messages.html" %}
+            {% block content %}{% endblock %}
+        </div>
+    {% endblock %}
+</main>
+
+<footer class="pied">
+    <div class="container">
+        {% include "includes/marque.html" with logo="images/logo-dit-blanc.png" style="marque-claire" %}
+        <div>
+            <nav aria-label="Pied de page">
+                <a href="{% url 'accueil' %}">Accueil</a>
+                <a href="{% url 'a_propos' %}">A propos</a>
+                <a href="{% url 'missions' %}">Nos missions</a>
+                <a href="{% url 'resultats:liste' %}">Resultats</a>
+            </nav>
+            <div class="mt-2">© {% now "Y" %} BDE-Vote, Dakar Institute of Technology</div>
+        </div>
+    </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,21 @@
+{# Choix du nouveau mot de passe, ouvert depuis l'e-mail. #}
+{% extends "base_public.html" %}
+
+{% block title %}Nouveau mot de passe{% endblock %}
+
+{% block content %}
+<div class="connexion-carte mx-auto">
+    {% if validlink %}
+        <h1>Nouveau mot de passe</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% include "includes/formulaire.html" %}
+            <button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+        </form>
+    {% else %}
+        <h1>Ce lien n'est plus valable</h1>
+        <p>Il a deja servi, ou il est trop ancien.</p>
+        <a class="btn btn-primary" href="{% url 'comptes:oubli' %}">Demander un nouveau lien</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+# Textes francais de Django, sans accents.
+
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr\nPlural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+msgid "%(sel)s of %(cnt)s selected"
+msgid_plural "%(sel)s of %(cnt)s selected"
+msgstr[0] "%(sel)s sur %(cnt)s selectionne"
+msgstr[1] "%(sel)s sur %(cnt)s selectionnes"
+msgstr[2] "%(sel)s sur %(cnt)s selectionnes"
+
+msgid "%s selected option not visible"
+msgid_plural "%s selected options not visible"
+msgstr[0] "%s option selectionnee invisible"
+msgstr[1] "%s options selectionnees invisibles"
+msgstr[2] "%s options selectionnees invisibles"
+
+msgid "August"
+msgstr "Aout"
+
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "Choisissez %s en les selectionnant puis cliquez sur le bouton fleche « Choisir »."
+
+msgid "Choose selected %s"
+msgstr "Choisir les valeurs « %s » selectionnees"
+
+msgid "December"
+msgstr "Decembre"
+
+msgid "February"
+msgstr "Fevrier"
+
+msgid "Note: You are %s hour ahead of server time."
+msgid_plural "Note: You are %s hours ahead of server time."
+msgstr[0] "Note : l'heure du serveur precede votre heure de %s heure."
+msgstr[1] "Note : l'heure du serveur precede votre heure de %s heures."
+msgstr[2] "Note : l'heure du serveur precede votre heure de %s heures."
+
+msgid "Note: You are %s hour behind server time."
+msgid_plural "Note: You are %s hours behind server time."
+msgstr[0] "Note : votre heure precede l'heure du serveur de %s heure."
+msgstr[1] "Note : votre heure precede l'heure du serveur de %s heures."
+msgstr[2] "Note : votre heure precede l'heure du serveur de %s heures."
+
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "Enlevez les valeurs « %s » en les selectionnant puis en cliquant sur le bouton fleche « Enlever »."
+
+msgid "Remove selected %s"
+msgstr "Enlever les valeurs « %s » selectionnees"
+
+msgid "Type into this box to filter down the list of available %s."
+msgstr "Ecrivez dans cette zone pour filtrer la liste des « %s » disponibles."
+
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "Ecrivez dans cette zone pour filtrer la liste des « %s » selectionne·e·s."
+
+msgid "You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Go button rather than the Save button."
+msgstr "Vous avez selectionne une action, et vous n'avez fait aucune modification sur des champs. Vous cherchez probablement le bouton Envoyer et non le bouton Enregistrer."
+
+msgid "You have selected an action, but you haven’t saved your changes to individual fields yet. Please click OK to save. You’ll need to re-run the action."
+msgstr "Vous avez selectionne une action, mais vous n'avez pas encore enregistre certains champs modifies. Cliquez sur OK pour enregistrer. Vous devrez reappliquer l'action."
+
+msgid "You have unsaved changes on individual editable fields. If you run an action, your unsaved changes will be lost."
+msgstr "Vous avez des modifications non sauvegardees sur certains champs editables. Si vous lancez une action, ces modifications vont etre perdues."
+
+msgctxt "abbrev. month August"
+msgid "Aug"
+msgstr "aou"
+
+msgctxt "abbrev. month December"
+msgid "Dec"
+msgstr "dec"
+
+msgctxt "abbrev. month February"
+msgid "Feb"
+msgstr "fev"

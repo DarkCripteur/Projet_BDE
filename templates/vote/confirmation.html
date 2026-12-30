@@ -1,0 +1,15 @@
+{# Etape 3 du vote : reference de participation. Vue : confirmation. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Vote enregistre{% endblock %}
+
+{% block content %}
+<section class="recu py-4">
+    <i class="bi bi-clipboard2-check"></i>
+    <h1 class="mt-3">Votre vote a ete enregistre</h1>
+    <p>Merci pour votre participation a l'election : {{ inscription.election.titre }} {{ inscription.election.annee_universitaire }}.</p>
+    <div class="reference">Reference de participation <strong class="chiffres">{{ inscription.reference }}</strong></div>
+    <p class="discret">Cette reference prouve que vous avez vote. Elle n'est reliee a aucun bulletin : votre choix reste confidentiel.</p>
+    <a class="btn btn-primary btn-lg mt-2" href="{% url 'elections:accueil' %}"><i class="bi bi-house-door"></i> Retour au tableau de bord</a>
+</section>
+{% endblock %}

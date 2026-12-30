@@ -1,0 +1,50 @@
+{# Listes candidates validees, avec recherche. Vue : liste_listes. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Listes candidates{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-people"></i>
+    <div>
+        <h1>Listes candidates</h1>
+        <p>{% if election %}{{ election.titre }} {{ election.annee_universitaire }}{% else %}Decouvrez les listes en lice pour l'election.{% endif %}</p>
+    </div>
+</div>
+
+{% include "campagnes/_onglets.html" with page="listes" %}
+<form class="champ champ-icone mb-4" role="search">
+    <i class="bi bi-search"></i>
+    <input type="search" name="q" value="{{ recherche }}" placeholder="Rechercher une liste" aria-label="Rechercher une liste">
+</form>
+
+<div class="d-grid gap-3">
+    {% for c in candidatures %}
+        <article class="card"><div class="card-body ligne-liste">
+            {% include "includes/embleme.html" with liste=c %}
+            <div>
+                <h2 class="mb-1">{{ c.nom_liste }} <span class="statut statut-validee ms-1">Validee</span></h2>
+                <p class="mb-2">{{ c.slogan }}</p>
+                {% if c.programme.est_public %}
+                    <a href="{% url 'campagnes:programme' c.pk %}">Voir le programme</a>
+                {% else %}
+                    <span class="discret">Programme a venir</span>
+                {% endif %}
+            </div>
+            <a class="btn btn-primary" href="{% url 'campagnes:fiche' c.pk %}">Voir la liste <i class="bi bi-chevron-right"></i></a>
+        </div></article>
+    {% empty %}
+        <div class="card"><div class="vide">
+            <i class="bi bi-people"></i>
+            {% if recherche %}
+                <h2>Aucune liste trouvee</h2>
+                <p>Aucune liste ne correspond a « {{ recherche }} ».</p>
+                <a class="btn btn-outline-primary" href="{% url 'campagnes:liste' %}">Voir toutes les listes</a>
+            {% else %}
+                <h2>Aucune liste validee pour le moment</h2>
+                <p>Les listes apparaitront ici apres leur validation par l'administration.</p>
+            {% endif %}
+        </div></div>
+    {% endfor %}
+</div>
+{% endblock %}

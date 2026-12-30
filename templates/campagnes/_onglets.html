@@ -1,0 +1,5 @@
+{# Sur telephone : passer des listes aux programmes. #}
+<nav class="onglets" aria-label="Listes et programmes">
+    <a href="{% url 'campagnes:liste' %}" {% if page == "listes" %}aria-current="page"{% endif %}>Listes</a>
+    <a href="{% url 'campagnes:programmes' %}" {% if page == "programmes" %}aria-current="page"{% endif %}>Programmes</a>
+</nav>

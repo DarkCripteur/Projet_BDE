@@ -1,0 +1,23 @@
+{# Historique du dossier du directeur. Vue : historique. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Historique et corrections{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-clock-history"></i>
+    <div>
+        <h1>Historique et corrections</h1>
+        <p>Suivez l'etat de votre dossier et les demandes de correction.</p>
+    </div>
+</div>
+
+{% if programme.statut_validation == "a_corriger" %}
+    <div class="info info-attention mb-4">
+        <i class="bi bi-exclamation-triangle"></i>
+        <p class="flex-grow-1"><strong>Correction demandee sur le programme.</strong> {{ programme.commentaire_admin }}</p>
+        <a class="btn btn-primary align-self-center" href="{% url 'campagnes:mon_programme' %}">Corriger</a>
+    </div>
+{% endif %}
+<section class="card"><div class="card-body">{% include "campagnes/_suivi.html" %}</div></section>
+{% endblock %}

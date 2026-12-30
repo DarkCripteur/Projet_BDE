@@ -1,9 +1,20 @@
-# Version de depart (Fustel). Installer avec : pip install -r requirements.txt
+# Socle
 Django>=5.2,<5.3
-psycopg[binary]
+psycopg[binary,pool]
 django-environ
 
-# A ajouter plus tard, quand la fonctionnalite en a besoin :
-# Pillow          (logos des listes)       -> Mame Awa
-# openpyxl        (import Excel)           -> Samir
-# reportlab       (export PDF)             -> Fustel
+# Import et export
+openpyxl
+reportlab
+
+# Logos des listes
+Pillow
+
+# Mise en ligne
+gunicorn
+whitenoise
+
+# Tests et style du code
+pytest
+pytest-django
+ruff

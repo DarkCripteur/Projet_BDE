@@ -1,0 +1,61 @@
+{# Depouillement, dans l'admin. Vue : administration_resultats. #}
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Tableau de bord</a> &rsaquo;
+    <a href="{% url 'admin:elections_election_change' election.pk %}">{{ election }}</a> &rsaquo; Depouillement
+</div>
+{% endblock %}
+
+{% block content %}
+{% if not donnees %}
+    <section class="panneau">
+        <h2>Le vote n'est pas cloture</h2>
+        <p>Aucun chiffre n'est visible avant la cloture, meme pour l'administration.</p>
+        <a class="action" href="{% url 'admin:elections_election_change' election.pk %}">Gerer l'election</a>
+    </section>
+{% else %}
+    {% if not donnees.est_coherent %}
+        <p class="alerte" role="alert">
+            Attention : {{ donnees.total_votants }} votant(s) pour {{ donnees.total_bulletins }} bulletin(s).
+            Verifiez cet ecart avant de publier.
+        </p>
+    {% endif %}
+
+    <dl class="mesures">
+        <div><dt>Participation</dt><dd>{{ donnees.participation|floatformat:"-2" }} %</dd></div>
+        <div><dt>Votants sur {{ donnees.total_inscrits }} inscrits</dt><dd>{{ donnees.total_votants }}</dd></div>
+        <div><dt>Suffrages exprimes</dt><dd>{{ donnees.total_exprimes }}</dd></div>
+        <div><dt>Votes blancs</dt><dd>{{ donnees.total_blancs }}</dd></div>
+    </dl>
+
+    <section class="panneau">
+        <h2>Voix par liste</h2>
+        {% with listes=donnees.listes total_blancs=donnees.total_blancs pourcentage_blancs=donnees.pourcentage_blancs total_bulletins=donnees.total_bulletins %}
+            {% include "resultats/_tableau.html" %}
+        {% endwith %}
+    </section>
+
+    <div class="deux-colonnes">
+        <section class="panneau">
+            {% if election.statut == "cloture" %}
+                <h2>Publier les resultats</h2>
+                <p>Verifiez les chiffres : tout le monde pourra ensuite les consulter. Cette action est definitive.</p>
+                {% url 'resultats:publier' election.pk as adresse %}
+                {% include "admin/confirmation.html" with bouton="Publier les resultats" texte="Ils seront visibles par tous, definitivement." %}
+            {% else %}
+                <h2>Resultats publies</h2>
+                <p>Ils sont visibles par tous.</p>
+                <a class="action" href="{% url 'resultats:publics' election.pk %}">Voir la page publique</a>
+            {% endif %}
+        </section>
+        <section class="panneau">
+            <h2>Exporter</h2>
+            <p>Les fichiers contiennent les memes chiffres que cette page.</p>
+            <a class="action action-claire" href="{% url 'resultats:exporter' election.pk %}?format=pdf">Exporter en PDF</a>
+            <a class="action action-claire" href="{% url 'resultats:exporter' election.pk %}?format=xlsx">Exporter en Excel</a>
+        </section>
+    </div>
+{% endif %}
+{% endblock %}

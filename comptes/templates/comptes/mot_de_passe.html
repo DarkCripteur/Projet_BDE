@@ -1,0 +1,14 @@
+{# Changer son mot de passe. Vue : MotDePasseView. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Changer mon mot de passe{% endblock %}
+
+{% block content %}
+<a href="{% url 'comptes:profil' %}" class="retour"><i class="bi bi-arrow-left"></i> Mon profil</a>
+<h1 class="mb-4">Changer mon mot de passe</h1>
+<form method="post" class="card" style="max-width: 38rem"><div class="card-body">
+    {% csrf_token %}
+    {% include "includes/formulaire.html" %}
+    <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Enregistrer</button>
+</div></form>
+{% endblock %}

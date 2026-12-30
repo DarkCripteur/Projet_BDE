@@ -1,0 +1,45 @@
+{# Liens de la barre laterale, selon le role. #}
+<ul>
+{% if user.est_admin %}
+    {% url 'admin:index' as adresse %}{% include "includes/lien_menu.html" with icone="speedometer2" texte="Tableau de bord" %}
+</ul>
+<p class="rubrique">Elections</p>
+<ul>
+    {% url 'admin:elections_election_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="calendar-event" texte="Elections" debut=True %}
+    {% url 'admin:elections_inscriptionelectorale_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="person-check" texte="Liste electorale" debut=True %}
+    {% url 'admin:resultats_publicationresultat_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="bar-chart" texte="Resultats publies" debut=True %}
+</ul>
+<p class="rubrique">Campagne</p>
+<ul>
+    {% url 'admin:campagnes_candidature_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="people" texte="Listes candidates" debut=True %}
+    {% url 'admin:campagnes_programme_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="book" texte="Programmes" debut=True %}
+</ul>
+<p class="rubrique">Comptes</p>
+<ul>
+    {% url 'admin:comptes_utilisateur_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="person-gear" texte="Utilisateurs" debut=True %}
+{% elif user.est_directeur %}
+    {% url 'campagnes:tableau_bord' as adresse %}{% include "includes/lien_menu.html" with icone="house-door" texte="Tableau de bord" %}
+</ul>
+<p class="rubrique">Mon dossier</p>
+<ul>
+    {% url 'campagnes:ma_liste' as adresse %}{% include "includes/lien_menu.html" with icone="card-heading" texte="Fiche de ma liste" %}
+    {% url 'campagnes:membres' as adresse %}{% include "includes/lien_menu.html" with icone="people" texte="Gestion des membres" debut=True %}
+    {% url 'campagnes:mon_programme' as adresse %}{% include "includes/lien_menu.html" with icone="book" texte="Programme electoral" debut=True %}
+    {% url 'campagnes:soumission' as adresse %}{% include "includes/lien_menu.html" with icone="send" texte="Soumission et validation" %}
+    {% url 'campagnes:historique' as adresse %}{% include "includes/lien_menu.html" with icone="clock-history" texte="Historique et corrections" %}
+</ul>
+<p class="rubrique">L'election</p>
+<ul>
+    {% url 'campagnes:liste' as adresse %}{% include "includes/lien_menu.html" with icone="card-list" texte="Listes candidates" %}
+    {% url 'resultats:liste' as adresse %}{% include "includes/lien_menu.html" with icone="bar-chart" texte="Resultats" debut=True %}
+{% else %}
+    {% url 'elections:accueil' as adresse %}{% include "includes/lien_menu.html" with icone="house-door" texte="Tableau de bord" %}
+</ul>
+<p class="rubrique">L'election</p>
+<ul>
+    {% url 'campagnes:liste' as adresse %}{% include "includes/lien_menu.html" with icone="card-list" texte="Listes candidates" %}
+    {% url 'campagnes:programmes' as adresse %}{% include "includes/lien_menu.html" with icone="book" texte="Programmes" %}
+    {% url 'vote:voter' as adresse %}{% include "includes/lien_menu.html" with icone="check2-square" texte="Voter" debut=True %}
+    {% url 'resultats:liste' as adresse %}{% include "includes/lien_menu.html" with icone="bar-chart" texte="Resultats" debut=True %}
+{% endif %}
+</ul>

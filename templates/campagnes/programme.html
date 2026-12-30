@@ -1,0 +1,30 @@
+{# Programme d'une liste. Vue : programme_liste. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Programme de {{ candidature.nom_liste }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'campagnes:fiche' candidature.pk %}" class="retour"><i class="bi bi-arrow-left"></i> {{ candidature.nom_liste }}</a>
+{% include "campagnes/_affiche.html" %}
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-8">
+        <section class="card"><div class="card-body">
+            <h2>Notre vision</h2>
+            {{ programme.resume|linebreaks }}
+            <h2 class="mt-4">Nos engagements</h2>
+            <ul class="engagements">
+                {% for axe in axes %}<li><i class="bi bi-check-circle-fill"></i> <span>{{ axe }}</span></li>{% endfor %}
+            </ul>
+        </div></section>
+    </div>
+    <div class="col-lg-4">
+        <div class="citation mb-4"><i class="bi bi-quote"></i>{{ candidature.slogan }}</div>
+        {% if programme.document_pdf %}
+            <a href="{{ programme.document_pdf.url }}" class="btn btn-primary w-100" target="_blank" rel="noopener">
+                <i class="bi bi-download"></i> Telecharger le programme (PDF)
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

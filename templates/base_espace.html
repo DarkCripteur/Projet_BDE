@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{# Espace de la personne connectee. L'etudiant a aussi une barre en bas sur telephone. #}
+
+{% block corps %}
+{% include "includes/navigation.html" %}
+<main id="contenu" class="contenu">
+    {% include "includes/messages.html" %}
+    {% block content %}{% endblock %}
+</main>
+{% if user.est_etudiant %}{% include "includes/barre_mobile.html" %}{% endif %}
+{% endblock %}
