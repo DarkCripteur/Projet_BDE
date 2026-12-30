@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-3">Ma liste</h1>
+<p class="text-muted">Statut : <strong>{{ candidature.get_statut_display }}</strong></p>
+
+{% if not modifiable %}
+  <div class="alert alert-warning">Le vote est ouvert : la liste n'est plus modifiable.</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if modifiable %}
+    <button type="submit" class="btn btn-secondary">Enregistrer</button>
+    <button type="submit" name="soumettre" class="btn btn-primary">Soumettre à validation</button>
+  {% endif %}
+</form>
+{% endblock %}
