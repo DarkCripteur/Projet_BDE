@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Les listes candidates</h1>
+
+<div class="row">
+  {% for c in candidatures %}
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+      <div class="card h-100">
+        {% if c.logo %}
+          <img src="{{ c.logo.url }}" class="card-img-top" alt="Logo de {{ c.nom_liste }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ c.nom_liste }}</h5>
+          <p class="card-text">{{ c.slogan }}</p>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>Aucune liste validée pour le moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}
