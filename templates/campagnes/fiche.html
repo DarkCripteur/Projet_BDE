@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="{% url 'campagnes:liste' %}" class="btn btn-link ps-0">&larr; Toutes les listes</a>
+
+<div class="card mt-2">
+  {% if candidature.logo %}
+    <img src="{{ candidature.logo.url }}" class="card-img-top" alt="Logo de {{ candidature.nom_liste }}">
+  {% endif %}
+  <div class="card-body">
+    <h1 class="card-title">{{ candidature.nom_liste }}</h1>
+    <p class="lead">{{ candidature.slogan }}</p>
+    <p class="mb-1"><strong>Directeur de campagne :</strong> {{ candidature.directeur.get_full_name|default:candidature.directeur.username }}</p>
+        {% if candidature.programme.statut_validation == "valide" %}
+      <a href="{% url 'campagnes:programme' candidature.pk %}" class="btn btn-primary mt-3">Voir le programme</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

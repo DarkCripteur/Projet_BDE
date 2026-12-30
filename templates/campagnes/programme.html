@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="{% url 'campagnes:fiche' candidature.pk %}" class="btn btn-link ps-0">&larr; {{ candidature.nom_liste }}</a>
+
+<h1 class="mb-3">Programme de {{ candidature.nom_liste }}</h1>
+
+{% if programme.resume %}
+  <h2 class="h4">Résumé</h2>
+  <p>{{ programme.resume|linebreaks }}</p>
+{% endif %}
+
+{% if programme.axes %}
+  <h2 class="h4">Axes</h2>
+  <p>{{ programme.axes|linebreaks }}</p>
+{% endif %}
+
+{% if programme.document_pdf %}
+  <a href="{{ programme.document_pdf.url }}" class="btn btn-primary" target="_blank" rel="noopener">
+    Télécharger le programme (PDF)
+  </a>
+{% endif %}
+{% endblock %}
