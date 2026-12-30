@@ -1,6 +1,9 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, render
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import CandidatureForm
 from .models import Candidature, Programme
 
 
@@ -21,6 +24,7 @@ def fiche_liste(request, pk):
     )
     return render(request, "campagnes/fiche.html", {"candidature": candidature})
 
+
 @login_required
 def programme_liste(request, pk):
     candidature = get_object_or_404(
@@ -35,4 +39,33 @@ def programme_liste(request, pk):
         request,
         "campagnes/programme.html",
         {"candidature": candidature, "programme": programme},
+    )
+
+
+@login_required
+def ma_liste(request):
+    if request.user.role != "directeur":
+        raise PermissionDenied
+
+    candidature = get_object_or_404(Candidature, directeur=request.user)
+    modifiable = candidature.election.statut in ("preparation", "campagne")
+
+    if request.method == "POST":
+        if not modifiable:
+            raise PermissionDenied
+        form = CandidatureForm(request.POST, request.FILES, instance=candidature)
+        if form.is_valid():
+            candidature = form.save(commit=False)
+            if "soumettre" in request.POST:
+                candidature.statut = Candidature.Statut.SOUMISE
+            candidature.save()
+            messages.success(request, "Votre liste a été enregistrée.")
+            return redirect("campagnes:ma_liste")
+    else:
+        form = CandidatureForm(instance=candidature)
+
+    return render(
+        request,
+        "campagnes/ma_liste.html",
+        {"form": form, "candidature": candidature, "modifiable": modifiable},
     )
