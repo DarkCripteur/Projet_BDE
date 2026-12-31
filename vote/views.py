@@ -43,7 +43,7 @@ def voter(request):
 
     return render(
         request,
-        "vote/bulletin.html",
+        "vote/vote.html",
         {"election": election, "candidatures": candidatures, "form": form},
     )
 

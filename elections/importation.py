@@ -89,11 +89,11 @@ def _lire_lignes(fichier):
     nom = fichier.name.lower()
     if nom.endswith(".csv"):
         lignes = _lire_csv(fichier.read())
-    elif nom.endswith(".xlsx"):
+    elif nom.endswith((".xlsx", ".xlsm")):
         classeur = load_workbook(fichier, read_only=True, data_only=True)
         lignes = list(classeur.active.iter_rows(values_only=True))
     else:
-        raise ValueError("Format non pris en charge : utilisez un fichier .csv ou .xlsx.")
+        raise ValueError("Format non pris en charge : utilisez un fichier .csv, .xlsx ou .xlsm.")
 
     if not lignes:
         raise ValueError("Le fichier est vide.")

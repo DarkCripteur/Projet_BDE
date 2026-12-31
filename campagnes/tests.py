@@ -200,7 +200,7 @@ class DossierTests(TestCase):
     def test_pages_du_directeur_reservees(self):
         self.client.force_login(self.etudiant)
         for nom in ("tableau_bord", "ma_liste", "membres", "mon_programme", "historique"):
-            self.assertEqual(self.client.get(reverse(f"campagnes:{nom}")).status_code, 403)
+            self.assertEqual(self.client.get(reverse(f"campagnes:{nom}")).status_code, 404)
 
     def test_refus_avec_motif_et_validation_groupee(self):
         self.remplir()
@@ -240,3 +240,51 @@ class DossierTests(TestCase):
             {"election": self.election.pk, "directeur": autre.pk, "nom_liste": "Avenir"},
         )
         self.assertEqual(autre.candidatures.get().statut, "brouillon")
+
+    def test_page_nouvelle_liste(self):
+        self.client.force_login(self.admin)
+        self.assertEqual(self.client.get(reverse("campagnes:nouvelle_liste")).status_code, 200)
+        autre = creer_compte("D2", Utilisateur.Role.DIRECTEUR)
+        donnees = {"election": self.election.pk, "directeur": autre.pk, "nom_liste": "horizon"}
+        self.assertContains(self.poster("nouvelle_liste", donnees), "porte deja ce nom")
+        self.poster("nouvelle_liste", donnees | {"nom_liste": "Avenir"})
+        self.assertEqual(autre.candidatures.get().statut, "brouillon")
+
+    def test_page_validation(self):
+        self.remplir()
+        self.poster("soumission")
+        self.client.force_login(self.admin)
+        programme = self.liste.programme
+        self.assertContains(self.client.get(reverse("campagnes:validation")), "Notre vision")
+
+        # Sans explication, ni refus ni demande de correction.
+        refus = {"type": "candidature", "pk": self.liste.pk, "action": "refuser"}
+        correction = {"type": "programme", "pk": programme.pk, "action": "corriger"}
+        self.assertContains(self.poster("validation", refus), "Expliquez le refus")
+        self.assertContains(self.poster("validation", correction), "Indiquez au directeur")
+
+        self.poster("validation", correction | {"commentaire": "Precisez les axes"})
+        self.poster("validation", refus | {"action": "valider"})
+        self.liste.refresh_from_db()
+        programme.refresh_from_db()
+        self.assertEqual(self.liste.statut, "validee")
+        self.assertEqual(programme.statut_validation, "a_corriger")
+        self.assertEqual(programme.commentaire_admin, "Precisez les axes")
+        self.assertEqual(self.liste.suivi.filter(etape="correction").count(), 1)
+        # Une liste deja traitee ne se decide pas deux fois.
+        self.assertContains(self.poster("validation", refus), "plus en attente")
+
+    def test_validation_refuse_les_envois_invalides(self):
+        self.client.force_login(self.admin)
+        for donnees in ({}, {"type": "candidature", "pk": "abc", "action": "valider"}):
+            self.assertEqual(self.poster("validation", donnees).status_code, 404)
+
+    def test_validation_impossible_apres_l_ouverture(self):
+        self.remplir()
+        self.poster("soumission")
+        self.election.statut = Election.Statut.VOTE_OUVERT
+        self.election.save()
+        self.client.force_login(self.admin)
+        self.poster("validation", {"type": "candidature", "pk": self.liste.pk, "action": "valider"})
+        self.liste.refresh_from_db()
+        self.assertEqual(self.liste.statut, "soumise")

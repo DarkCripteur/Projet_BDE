@@ -99,6 +99,14 @@ body { font-size: 0.95rem; }
 .a-valider strong { display: block; color: var(--marine); }
 #content .a-valider .action { margin: 0 0 0 auto; }
 
+#content .a-valider .action-suite { margin-left: 0; }
+
+.panneau .dossier:not(.panneau) { display: block; padding: 1.1rem 0; border-top: 1px solid var(--trait); }
+.dossier h3 { margin: 0 0 0.4rem; color: var(--marine); font-size: 1.05rem; }
+.dossier label { display: block; margin-bottom: 0.4rem; font-weight: 650; }
+.dossier textarea { display: block; width: 100%; max-width: 40rem; box-sizing: border-box; margin-bottom: 0.8rem; }
+.dossier .action { width: auto; }
+
 #content a.action, #content button.action {
     display: inline-block;
     margin: 0 0.3rem 0.3rem 0;

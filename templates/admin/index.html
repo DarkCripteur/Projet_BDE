@@ -8,15 +8,15 @@
 
 {% block content %}
 <nav class="acces" aria-label="Actions rapides">
-    <a href="{% url 'admin:elections_election_add' %}"><i class="bi bi-calendar-plus"></i> Nouvelle election</a>
+    <a href="{% url 'elections:creer' %}"><i class="bi bi-calendar-plus"></i> Nouvelle election</a>
     <a href="{% if en_cours and not en_cours.est_depouillable %}{% url 'elections:importer' en_cours.pk %}{% else %}{% url 'admin:elections_election_changelist' %}{% endif %}"><i class="bi bi-file-earmark-arrow-up"></i> Importer des etudiants</a>
     <a href="{% url 'admin:comptes_utilisateur_add' %}?role=directeur"><i class="bi bi-person-plus"></i> Nouveau directeur</a>
-    <a href="{% url 'admin:campagnes_candidature_add' %}"><i class="bi bi-people"></i> Nouvelle liste candidate</a>
+    <a href="{% url 'campagnes:nouvelle_liste' %}"><i class="bi bi-people"></i> Nouvelle liste candidate</a>
 </nav>
 
 <div class="compteurs">
     <a href="{% url 'admin:comptes_utilisateur_changelist' %}?role__exact=etudiant"><i class="bi bi-mortarboard"></i><span>Etudiants<strong>{{ nb_etudiants }}</strong></span></a>
-    <a href="{% url 'admin:elections_election_changelist' %}"><i class="bi bi-calendar-event"></i><span>Elections<strong>{{ nb_elections }}</strong></span></a>
+    <a href="{% url 'elections:liste' %}"><i class="bi bi-calendar-event"></i><span>Elections<strong>{{ nb_elections }}</strong></span></a>
     <a href="{% url 'admin:campagnes_candidature_changelist' %}"><i class="bi bi-people"></i><span>Listes candidates<strong>{{ nb_listes }}</strong></span></a>
     <a href="{% url 'admin:comptes_utilisateur_changelist' %}?role__exact=directeur"><i class="bi bi-person-badge"></i><span>Directeurs<strong>{{ nb_directeurs }}</strong></span></a>
 </div>

@@ -2,17 +2,18 @@
 
 from functools import wraps
 
-from django.contrib import messages
+from django.contrib import admin, messages
 from django.contrib.auth.decorators import login_required
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from comptes.mixins import directeur_requis
+from comptes.mixins import admin_requis, directeur_requis
 from elections.models import Election
 from elections.services import election_du_moment
 
 from . import services
-from .forms import CandidatureForm, MembreForm, ProgrammeForm
+from .forms import CandidatureForm, MembreForm, NouvelleCandidatureForm, ProgrammeForm
 from .models import Candidature, MembreListe, Programme
 
 
@@ -164,8 +165,8 @@ def membre_modifier(request, candidature, pk):
     )
 
 
-@require_POST
 @avec_ma_liste
+@require_POST
 def membre_retirer(request, candidature, pk):
     """Retire un membre de la liste."""
     membre = get_object_or_404(candidature.membres, pk=pk)
@@ -237,3 +238,62 @@ def historique(request, candidature):
             "suivi": candidature.suivi.all(),
         },
     )
+
+
+@admin_requis
+def nouvelle_liste(request):
+    """L'administrateur enregistre une liste et lui associe un directeur."""
+    form = NouvelleCandidatureForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "La liste a ete enregistree.")
+        return redirect("campagnes:nouvelle_liste")
+    contexte = admin.site.each_context(request)
+    return render(
+        request,
+        "campagnes/nouvelle_liste.html",
+        {**contexte, "title": "Enregistrer une liste", "form": form},
+    )
+
+
+@admin_requis
+def validation(request):
+    """L'administrateur repond aux listes et aux programmes soumis."""
+    if request.method == "POST":
+        try:
+            messages.success(request, _decider(request.POST))
+        except services.DossierBloque as erreur:
+            messages.error(request, str(erreur))
+        return redirect("campagnes:validation")
+
+    candidatures = Candidature.objects.filter(statut=Candidature.Statut.SOUMISE)
+    programmes = Programme.objects.filter(statut_validation=Programme.Validation.SOUMIS)
+    return render(
+        request,
+        "campagnes/validation.html",
+        {
+            **admin.site.each_context(request),
+            "title": "Validation",
+            "candidatures": candidatures.select_related("directeur").prefetch_related("membres"),
+            "programmes": programmes.select_related("candidature"),
+        },
+    )
+
+
+def _decider(donnees):
+    """Applique la decision envoyee et renvoie le message a afficher."""
+    pk = donnees.get("pk", "")
+    if not pk.isdecimal():
+        raise Http404
+    commentaire = donnees.get("commentaire", "").strip()
+    decision = (donnees.get("type"), donnees.get("action"))
+
+    if decision in (("candidature", "valider"), ("candidature", "refuser")):
+        valider = decision[1] == "valider"
+        services.decider_liste(get_object_or_404(Candidature, pk=pk), valider, commentaire)
+        return "Liste validee." if valider else "Liste refusee."
+    if decision in (("programme", "valider"), ("programme", "corriger")):
+        valider = decision[1] == "valider"
+        services.decider_programme(get_object_or_404(Programme, pk=pk), valider, commentaire)
+        return "Programme valide." if valider else "Correction demandee."
+    raise Http404

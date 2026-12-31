@@ -3,6 +3,8 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, BaseUserCreationForm, UserChangeForm
 
+from config.securite import limites_de_connexion
+
 from .models import Utilisateur
 
 
@@ -14,11 +16,27 @@ class ConnexionForm(AuthenticationForm):
     error_messages = {
         **AuthenticationForm.error_messages,
         "invalid_login": "Identifiant ou mot de passe incorrect. Verifiez votre saisie.",
+        "trop_d_essais": "Trop d'essais. Reessayez dans 15 minutes.",
     }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = "Matricule, identifiant ou e-mail"
+
+    def clean(self):
+        """Refuse les essais trop nombreux, meme avec le bon mot de passe."""
+        identifiant = self.cleaned_data.get("username", "")
+        limites = limites_de_connexion(self.request, identifiant)
+        if any(limite.atteinte for limite in limites):
+            raise forms.ValidationError(self.error_messages["trop_d_essais"])
+        try:
+            donnees = super().clean()
+        except forms.ValidationError:
+            for limite in limites:
+                limite.compter()
+            raise
+        limites[0].effacer()
+        return donnees
 
 
 class EmailUniqueMixin:

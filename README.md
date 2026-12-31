@@ -12,9 +12,10 @@ candidatures, campagne, vote en ligne et publication des résultats.
 3. [Déroulement d'une élection](#déroulement-dune-élection)
 4. [Pages du site](#pages-du-site)
 5. [Structure du projet](#structure-du-projet)
-6. [Tests](#tests)
-7. [Équipe et branches](#équipe-et-branches)
-8. [Règles de travail](#règles-de-travail)
+6. [Sécurité](#sécurité)
+7. [Tests](#tests)
+8. [Équipe et branches](#équipe-et-branches)
+9. [Règles de travail](#règles-de-travail)
 
 ## Installation
 
@@ -74,7 +75,7 @@ Le site s'ouvre sur http://127.0.0.1:8000.
 | Étudiant | `/elections/` | Listes, programmes, vote, résultats |
 
 La connexion est la même pour tous : `/comptes/connexion/`, avec le matricule (ou l'identifiant) ou l'e-mail.
-Chacun arrive ensuite dans son espace.
+Chacun arrive ensuite dans son espace. Sans le bon rôle, les espaces administrateur et directeur répondent 404.
 
 ## Déroulement d'une élection
 
@@ -96,7 +97,8 @@ Chacun arrive ensuite dans son espace.
 | `/campagnes/` | Connectés, listes validées seulement |
 | `/elections/`, `/vote/` | Étudiants inscrits |
 | `/campagnes/tableau-de-bord/`, `/campagnes/ma-liste/` | Directeur, sur sa liste seulement |
-| `/admin/`, `/elections/importer/<id>/`, `/resultats/admin/<id>/` | Administrateur |
+| `/admin/`, `/elections/liste/`, `/elections/creer/`, `/elections/importer/<id>/` | Administrateur |
+| `/campagnes/admin/nouvelle/`, `/campagnes/admin/validation/`, `/resultats/admin/<id>/` | Administrateur |
 
 ## Structure du projet
 
@@ -111,6 +113,17 @@ templates/     modèles de pages, pages d'erreur, morceaux communs, habillage de
 locale/        textes français de Django, sans accents
 static/        css (commun, site, admin et mobile) et images
 ```
+
+## Sécurité
+
+- **Pages cachées :** l'administration et l'espace directeur répondent 404 à toute personne qui n'a pas le bon rôle.
+- **Essais limités :** 5 mots de passe faux bloquent le compte pendant 15 minutes depuis la même adresse.
+- **Mots de passe :** hachés par Django, 10 caractères au minimum. Le mot de passe de départ doit être changé avant tout.
+- **Navigateur :** HTTPS obligatoire, politique CSP stricte, site impossible à afficher dans un autre.
+- **Fichiers :** type et taille vérifiés, programme PDF visible seulement après validation.
+- **Secrets :** ils restent dans `.env` ou dans Render, jamais sur Git.
+
+Le code se trouve dans `config/securite.py`. Les compteurs d'essais supposent un seul processus (`--workers 1` dans `render.yaml`).
 
 ## Tests
 

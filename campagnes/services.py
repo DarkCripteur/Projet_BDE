@@ -105,3 +105,40 @@ def soumettre(candidature):
         programme.statut_validation = Validation.SOUMIS
         programme.save(update_fields=["statut_validation"])
     noter(candidature, Etape.SOUMISSION, "Le dossier attend la reponse de l'administration.")
+
+
+@transaction.atomic
+def decider_liste(candidature, valider, motif=""):
+    """L'administrateur valide ou refuse une liste soumise."""
+    _verrouiller(candidature)
+    candidature.refresh_from_db()
+    if candidature.statut != Statut.SOUMISE:
+        raise DossierBloque("Cette liste n'est plus en attente.")
+    if not valider and not motif:
+        raise DossierBloque("Expliquez le refus au directeur de campagne.")
+
+    candidature.statut = Statut.VALIDEE if valider else Statut.REFUSEE
+    candidature.save(update_fields=["statut"])
+    if valider:
+        noter(candidature, Etape.VALIDATION, "La liste a ete validee.")
+    else:
+        noter(candidature, Etape.REFUS, motif)
+
+
+@transaction.atomic
+def decider_programme(programme, valider, commentaire=""):
+    """L'administrateur valide un programme soumis ou demande une correction."""
+    _verrouiller(programme.candidature)
+    programme.refresh_from_db()
+    if programme.statut_validation != Validation.SOUMIS:
+        raise DossierBloque("Ce programme n'est plus en attente.")
+    if not valider and not commentaire:
+        raise DossierBloque("Indiquez au directeur ce qu'il doit corriger.")
+
+    programme.statut_validation = Validation.VALIDE if valider else Validation.A_CORRIGER
+    programme.commentaire_admin = "" if valider else commentaire
+    programme.save(update_fields=["statut_validation", "commentaire_admin"])
+    if valider:
+        noter(programme.candidature, Etape.VALIDATION, "Le programme a ete valide.")
+    else:
+        noter(programme.candidature, Etape.CORRECTION, commentaire)

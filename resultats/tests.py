@@ -123,9 +123,9 @@ class ResultatsTests(TestCase):
         for nom in ("administration", "exporter", "publier"):
             envoyer = self.client.post if nom == "publier" else self.client.get
             self.client.logout()
-            self.assertEqual(envoyer(self.adresse(nom)).status_code, 302)
+            self.assertEqual(envoyer(self.adresse(nom)).status_code, 404)
             self.client.force_login(Utilisateur.objects.get(matricule="ABSENT"))
-            self.assertEqual(envoyer(self.adresse(nom)).status_code, 403)
+            self.assertEqual(envoyer(self.adresse(nom)).status_code, 404)
 
     def test_export_excel_memes_chiffres(self):
         self.client.force_login(self.admin)

@@ -1,0 +1,13 @@
+{# Enregistrement d'une liste par l'administrateur. Vue : nouvelle_liste. #}
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<form method="post" class="panneau">
+    {% csrf_token %}
+    <h2>Nouvelle liste candidate</h2>
+    <p>Le directeur de campagne completera ensuite la fiche, les membres et le programme.</p>
+    {% include "includes/formulaire.html" %}
+    <button type="submit" class="action">Enregistrer</button>
+    <a class="action action-claire" href="{% url 'admin:comptes_utilisateur_add' %}?role=directeur">Creer un directeur</a>
+</form>
+{% endblock %}

@@ -2,10 +2,9 @@
 
 from django.contrib import admin
 from django.contrib.auth import get_user_model
-from django.contrib.auth.views import redirect_to_login
-from django.core.exceptions import PermissionDenied
 from django.db.models import Count
-from django.urls import reverse
+from django.http import Http404
+from django.shortcuts import redirect
 
 
 class AdministrationBDE(admin.AdminSite):
@@ -16,11 +15,10 @@ class AdministrationBDE(admin.AdminSite):
     index_title = "Tableau de bord"
 
     def login(self, request, extra_context=None):
-        """Une seule page de connexion pour tout le site."""
-        if request.user.is_authenticated:
-            raise PermissionDenied
-        suite = request.GET.get("next", reverse("admin:index"))
-        return redirect_to_login(suite, reverse("comptes:connexion"))
+        """L'admin n'a pas de page de connexion : on passe par celle du site."""
+        if self.has_permission(request):
+            return redirect("admin:index")
+        raise Http404
 
     def index(self, request, extra_context=None):
         """Tableau de bord, avec les chiffres du site."""

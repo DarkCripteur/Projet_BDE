@@ -31,7 +31,7 @@
     <a class="bandeau-logo sur-mobile" href="{% url 'mon_espace' %}"><img src="{% static 'images/logo-dit-marine.png' %}" alt="Dakar Institute of Technology"></a>
     <a class="voir-site" href="{% url 'accueil' %}" title="Voir le site"><i class="bi bi-globe2"></i><span>Voir le site</span></a>
     {% if user.est_admin %}
-        <a class="cloche" href="{% url 'admin:index' %}#a-valider" aria-label="Dossiers a valider : {{ nb_a_valider }}">
+        <a class="cloche" href="{% url 'campagnes:validation' %}" aria-label="Dossiers a valider : {{ nb_a_valider }}">
             <i class="bi bi-bell"></i>{% if nb_a_valider %}<b>{{ nb_a_valider }}</b>{% endif %}</a>
     {% elif user.est_directeur %}
         <a class="cloche" href="{% url 'campagnes:historique' %}" aria-label="{% if correction_demandee %}Une correction est demandee{% else %}Historique du dossier{% endif %}">

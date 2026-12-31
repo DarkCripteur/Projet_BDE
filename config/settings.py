@@ -15,8 +15,9 @@ DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 # Render donne lui-meme l'adresse du site.
-if env("RENDER_EXTERNAL_HOSTNAME", default=""):
-    ALLOWED_HOSTS.append(env("RENDER_EXTERNAL_HOSTNAME"))
+ADRESSE_RENDER = env("RENDER_EXTERNAL_HOSTNAME", default="")
+if ADRESSE_RENDER:
+    ALLOWED_HOSTS.append(ADRESSE_RENDER)
 
 INSTALLED_APPS = [
     "config.apps.AdministrationConfig",
@@ -38,12 +39,14 @@ AUTHENTICATION_BACKENDS = ["comptes.backends.MatriculeOuEmailBackend"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Avant CommonMiddleware, qui sinon trahirait /admin en ajoutant le « / » final.
+    "config.securite.ProtectionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -73,10 +76,21 @@ DATABASES["default"].setdefault("OPTIONS", {})["pool"] = {"min_size": 1, "max_si
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 10},
+    },
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+# Compteurs d'essais de connexion. Ils supposent un seul processus (voir render.yaml).
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "OPTIONS": {"MAX_ENTRIES": 20000},
+    }
+}
 
 LANGUAGE_CODE = "fr"
 TIME_ZONE = "Africa/Dakar"
@@ -105,8 +119,13 @@ MESSAGE_TAGS = {niveaux.ERROR: "danger"}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# En ligne, tout passe par HTTPS.
+# Aucun script n'a besoin de lire ce cookie.
+CSRF_COOKIE_HTTPONLY = True
+
+# En ligne, tout passe par HTTPS. Render redirige deja les adresses en http.
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # Pendant un an, le navigateur refuse d'ouvrir le site sans HTTPS.
+    SECURE_HSTS_SECONDS = 31536000

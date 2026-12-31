@@ -2,6 +2,8 @@
 
 from django import forms
 
+from elections.models import Election
+
 from .models import Candidature, MembreListe, Programme
 
 LOGO_MAXIMUM = 2 * 1024 * 1024
@@ -42,6 +44,33 @@ class CandidatureForm(forms.ModelForm):
             if logo.size > LOGO_MAXIMUM:
                 raise forms.ValidationError("Le logo ne doit pas depasser 2 Mo.")
         return logo
+
+
+class NouvelleCandidatureForm(forms.ModelForm):
+    """Enregistrement d'une liste par l'administrateur."""
+
+    class Meta:
+        model = Candidature
+        fields = ["election", "nom_liste", "directeur"]
+        labels = {
+            "election": "Election",
+            "nom_liste": "Nom de la liste",
+            "directeur": "Directeur de campagne",
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["election"].queryset = Election.objects.filter(
+            statut__in=[Election.Statut.PREPARATION, Election.Statut.CAMPAGNE]
+        )
+
+    def clean(self):
+        """Deux listes d'une election ne portent pas le meme nom."""
+        donnees = super().clean()
+        election, nom = donnees.get("election"), donnees.get("nom_liste")
+        if election and nom and election.candidatures.filter(nom_liste__iexact=nom).exists():
+            self.add_error("nom_liste", "Une autre liste porte deja ce nom.")
+        return donnees
 
 
 class MembreForm(forms.ModelForm):

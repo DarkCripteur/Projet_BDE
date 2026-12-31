@@ -5,14 +5,15 @@ from zipfile import BadZipFile
 from django.contrib import admin, messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
 from django.utils.functional import cached_property
 from django.views.decorators.http import require_POST
-from django.views.generic import FormView
+from django.views.generic import CreateView, FormView, ListView
 
 from comptes.mixins import AdminRequisMixin, admin_requis
 
 from . import services
-from .forms import ImportForm
+from .forms import ElectionForm, ImportForm
 from .importation import importer_etudiants
 from .models import Election
 
@@ -54,6 +55,41 @@ def inscrire_etudiants(request, pk):
         nombre = services.inscrire_tous_les_etudiants(election)
         messages.success(request, f"{nombre} etudiant(s) ajoute(s) a la liste electorale.")
     return redirect(FICHE_ADMIN, pk)
+
+
+class ElectionListView(AdminRequisMixin, ListView):
+    """Liste de toutes les elections."""
+
+    model = Election
+    template_name = "elections/liste.html"
+    context_object_name = "elections"
+    ordering = ["-debut_vote"]
+
+    def get_context_data(self, **kwargs):
+        """Donnees de la page, avec le menu de l'admin."""
+        return super().get_context_data(
+            **admin.site.each_context(self.request), title="Elections", **kwargs
+        )
+
+
+class ElectionCreateView(AdminRequisMixin, CreateView):
+    """Creation d'une election et de son calendrier."""
+
+    model = Election
+    form_class = ElectionForm
+    template_name = "elections/formulaire.html"
+    success_url = reverse_lazy("elections:liste")
+
+    def get_context_data(self, **kwargs):
+        """Donnees de la page, avec le menu de l'admin."""
+        return super().get_context_data(
+            **admin.site.each_context(self.request), title="Nouvelle election", **kwargs
+        )
+
+    def form_valid(self, form):
+        """Enregistre l'election."""
+        messages.success(self.request, "Election creee.")
+        return super().form_valid(form)
 
 
 class ImportEtudiantsView(AdminRequisMixin, FormView):

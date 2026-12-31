@@ -1,0 +1,12 @@
+{# Creation d'une election. Vue : ElectionCreateView. #}
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<form method="post" class="panneau">
+    {% csrf_token %}
+    <h2>Calendrier de l'election</h2>
+    {% include "includes/formulaire.html" %}
+    <button type="submit" class="action">Enregistrer</button>
+    <a class="action action-claire" href="{% url 'elections:liste' %}">Annuler</a>
+</form>
+{% endblock %}

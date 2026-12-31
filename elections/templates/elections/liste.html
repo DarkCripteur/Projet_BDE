@@ -1,0 +1,22 @@
+{# Liste des elections. Vue : ElectionListView. #}
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<section class="panneau">
+    <div class="panneau-titre">
+        <h2>Toutes les elections</h2>
+        <a class="action" href="{% url 'elections:creer' %}">Nouvelle election</a>
+    </div>
+    <ul class="a-valider">
+        {% for election in elections %}
+            <li><i class="bi bi-calendar-event"></i>
+                <span><strong>{{ election }}</strong>{{ election.get_statut_display }}, vote le {{ election.debut_vote|date:"d/m/Y" }}</span>
+                <a class="action action-claire" href="{% url 'admin:elections_election_change' election.pk %}">Gerer</a>
+                {% if not election.est_depouillable %}<a class="action action-claire action-suite" href="{% url 'elections:importer' election.pk %}">Importer les etudiants</a>{% endif %}
+            </li>
+        {% empty %}
+            <li>Aucune election pour le moment.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

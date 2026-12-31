@@ -1,0 +1,49 @@
+{# Listes et programmes en attente de reponse. Vue : validation. #}
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<section class="panneau">
+    <h2>Listes en attente</h2>
+    {% for candidature in candidatures %}
+        <form method="post" class="dossier">
+            {% csrf_token %}
+            <input type="hidden" name="type" value="candidature">
+            <input type="hidden" name="pk" value="{{ candidature.pk|stringformat:'d' }}">
+            <h3>{{ candidature.nom_liste }}</h3>
+            <p>{{ candidature.slogan }}<br>Directeur : {{ candidature.directeur.nom_affiche }}</p>
+            {% if candidature.membres.all %}
+                <ul>{% for membre in candidature.membres.all %}<li>{{ membre }}</li>{% endfor %}</ul>
+            {% endif %}
+            <label for="motif-{{ candidature.pk|stringformat:'d' }}">Motif (obligatoire pour refuser)</label>
+            <textarea id="motif-{{ candidature.pk|stringformat:'d' }}" name="commentaire" rows="2"></textarea>
+            <button name="action" value="valider" class="action action-valider">Valider</button>
+            <button name="action" value="refuser" class="action action-refuser">Refuser</button>
+        </form>
+    {% empty %}
+        <p>Aucune liste en attente.</p>
+    {% endfor %}
+</section>
+
+<section class="panneau">
+    <h2>Programmes en attente</h2>
+    {% for programme in programmes %}
+        <form method="post" class="dossier">
+            {% csrf_token %}
+            <input type="hidden" name="type" value="programme">
+            <input type="hidden" name="pk" value="{{ programme.pk|stringformat:'d' }}">
+            <h3>{{ programme.candidature.nom_liste }}</h3>
+            <p><strong>Resume :</strong> {{ programme.resume|linebreaksbr }}</p>
+            <p><strong>Axes :</strong><br>{{ programme.axes|linebreaksbr }}</p>
+            {% if programme.document_pdf %}
+                <p><a href="{{ programme.document_pdf.url }}" target="_blank" rel="noopener">Voir le PDF</a></p>
+            {% endif %}
+            <label for="commentaire-{{ programme.pk|stringformat:'d' }}">Commentaire (obligatoire pour demander une correction)</label>
+            <textarea id="commentaire-{{ programme.pk|stringformat:'d' }}" name="commentaire" rows="2"></textarea>
+            <button name="action" value="valider" class="action action-valider">Valider</button>
+            <button name="action" value="corriger" class="action action-refuser">Demander une correction</button>
+        </form>
+    {% empty %}
+        <p>Aucun programme en attente.</p>
+    {% endfor %}
+</section>
+{% endblock %}

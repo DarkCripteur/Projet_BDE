@@ -11,6 +11,7 @@
 </ul>
 <p class="rubrique">Campagne</p>
 <ul>
+    {% url 'campagnes:validation' as adresse %}{% include "includes/lien_menu.html" with icone="clipboard-check" texte="Validation" %}
     {% url 'admin:campagnes_candidature_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="people" texte="Listes candidates" debut=True %}
     {% url 'admin:campagnes_programme_changelist' as adresse %}{% include "includes/lien_menu.html" with icone="book" texte="Programmes" debut=True %}
 </ul>

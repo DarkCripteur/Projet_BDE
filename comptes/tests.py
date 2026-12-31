@@ -109,12 +109,10 @@ class AdministrationTests(TestCase):
 
     def test_admin_ferme_aux_autres(self):
         page = reverse("admin:index")
-        self.assertRedirects(
-            self.client.get(page, follow=True), f"{reverse('comptes:connexion')}?next={page}"
-        )
+        self.assertEqual(self.client.get(page).status_code, 404)
         for matricule, role in (("E1", "etudiant"), ("D1", "directeur")):
             self.client.force_login(creer_compte(matricule, role))
-            self.assertEqual(self.client.get(page, follow=True).status_code, 403)
+            self.assertEqual(self.client.get(page).status_code, 404)
 
     def test_creation_d_un_directeur(self):
         self.client.force_login(creer_compte("A1", Utilisateur.Role.ADMIN))

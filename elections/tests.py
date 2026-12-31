@@ -97,10 +97,10 @@ class AccesTests(TestCase):
         for matricule, role in (("E1", "etudiant"), ("D1", "directeur")):
             self.client.force_login(creer_compte(matricule, role))
             for adresse in adresses:
-                self.assertEqual(self.client.post(adresse).status_code, 403, adresse)
+                self.assertEqual(self.client.post(adresse).status_code, 404, adresse)
         self.client.logout()
         for adresse in adresses:
-            self.assertEqual(self.client.post(adresse).status_code, 302, adresse)
+            self.assertEqual(self.client.post(adresse).status_code, 404, adresse)
 
     def test_election_en_preparation_invisible_pour_les_etudiants(self):
         creer_election()
@@ -159,6 +159,16 @@ class CalendrierTests(TestCase):
         self.assertEqual(election.statut, Statut.PREPARATION)
         self.assertEqual(timezone.localtime(election.debut_vote).hour, 8)
 
+    def test_creation_et_liste(self):
+        self.client.force_login(creer_compte("A1", Utilisateur.Role.ADMIN))
+        self.assertEqual(self.client.get(reverse("elections:creer")).status_code, 200)
+        reponse = self.client.post(reverse("elections:creer"), self.donnees, follow=True)
+        self.assertRedirects(reponse, reverse("elections:liste"))
+        self.assertContains(reponse, "Election du BDE (2026-2027)")
+        invalide = self.donnees | {"fin_vote": "2027-01-20T07:00"}
+        self.client.post(reverse("elections:creer"), invalide)
+        self.assertEqual(Election.objects.count(), 1)
+
     def test_debut_avant_fin(self):
         for champ, valeur in (
             ("fin_campagne", "2027-01-03T08:00"),
@@ -204,6 +214,7 @@ class ImportTests(TestCase):
         fichier = BytesIO()
         classeur.save(fichier)
         self.assertEqual(self.importer(fichier.getvalue(), "liste.xlsx")["crees"], 1)
+        self.assertEqual(self.importer(fichier.getvalue(), "liste.xlsm")["deja_inscrits"], 1)
         self.assertTrue(Utilisateur.objects.filter(matricule="2026001").exists())
 
     def test_csv_enregistre_par_excel_en_francais(self):

@@ -2,27 +2,29 @@
 
 from functools import wraps
 
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.core.exceptions import PermissionDenied
+from django.contrib.auth.mixins import UserPassesTestMixin
+from django.http import Http404
 
 
-class AdminRequisMixin(LoginRequiredMixin, UserPassesTestMixin):
+class AdminRequisMixin(UserPassesTestMixin):
     """Reserve une page (classe) aux administrateurs."""
 
     def test_func(self):
-        return self.request.user.est_admin
+        return getattr(self.request.user, "est_admin", False)
+
+    def handle_no_permission(self):
+        """Ne dit pas que la page existe."""
+        raise Http404
 
 
 def _role_requis(propriete):
-    """Visiteur : page de connexion. Connecte avec un autre role : erreur 403."""
+    """Sans le bon role, la page repond 404, comme si elle n'existait pas."""
 
     def decorateur(vue):
-        @login_required
         @wraps(vue)
         def vue_protegee(request, *args, **kwargs):
-            if not getattr(request.user, propriete):
-                raise PermissionDenied
+            if not getattr(request.user, propriete, False):
+                raise Http404
             return vue(request, *args, **kwargs)
 
         return vue_protegee

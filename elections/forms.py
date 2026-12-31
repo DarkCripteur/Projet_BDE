@@ -6,6 +6,8 @@ from django import forms
 
 from .models import Election
 
+IMPORT_MAXIMUM = 5 * 1024 * 1024
+
 CHAMPS_DATES = ["debut_campagne", "fin_campagne", "debut_vote", "fin_vote"]
 
 
@@ -60,5 +62,12 @@ class ImportForm(forms.Form):
         label="Fichier des etudiants",
         help_text="Colonnes attendues : matricule, nom, prenom, e-mail, filiere. "
         "Seuls le matricule et le nom sont obligatoires.",
-        widget=forms.ClearableFileInput(attrs={"accept": ".csv,.xlsx"}),
+        widget=forms.ClearableFileInput(attrs={"accept": ".csv,.xlsx,.xlsm"}),
     )
+
+    def clean_fichier(self):
+        """Refuse un fichier trop lourd avant de le lire."""
+        fichier = self.cleaned_data["fichier"]
+        if fichier.size > IMPORT_MAXIMUM:
+            raise forms.ValidationError("Le fichier ne doit pas depasser 5 Mo.")
+        return fichier
