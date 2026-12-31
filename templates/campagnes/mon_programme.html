@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="{% url 'campagnes:ma_liste' %}" class="btn btn-link ps-0">&larr; Ma liste</a>
+
+<h1 class="mb-3">Mon programme</h1>
+<p class="text-muted">Statut : <strong>{{ programme.get_statut_validation_display }}</strong></p>
+
+{% if programme.commentaire_admin %}
+  <div class="alert alert-info">
+    <strong>Commentaire de l'administrateur :</strong><br>{{ programme.commentaire_admin }}
+  </div>
+{% endif %}
+
+{% if not modifiable %}
+  <div class="alert alert-warning">Le vote est ouvert : le programme n'est plus modifiable.</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if modifiable %}
+    <button type="submit" class="btn btn-secondary">Enregistrer</button>
+    <button type="submit" name="soumettre" class="btn btn-primary">Soumettre à validation</button>
+  {% endif %}
+</form>
+{% endblock %}

@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import CandidatureForm
+from .forms import CandidatureForm, ProgrammeForm
 from .models import Candidature, Programme
 
 
@@ -68,4 +68,36 @@ def ma_liste(request):
         request,
         "campagnes/ma_liste.html",
         {"form": form, "candidature": candidature, "modifiable": modifiable},
+    )
+
+
+
+
+@login_required
+def mon_programme(request):
+    if request.user.role != "directeur":
+        raise PermissionDenied
+
+    candidature = get_object_or_404(Candidature, directeur=request.user)
+    programme, _ = Programme.objects.get_or_create(candidature=candidature)
+    modifiable = candidature.election.statut in ("preparation", "campagne")
+
+    if request.method == "POST":
+        if not modifiable:
+            raise PermissionDenied
+        form = ProgrammeForm(request.POST, request.FILES, instance=programme)
+        if form.is_valid():
+            programme = form.save(commit=False)
+            if "soumettre" in request.POST:
+                programme.statut_validation = Programme.Validation.SOUMIS
+            programme.save()
+            messages.success(request, "Votre programme a été enregistré.")
+            return redirect("campagnes:mon_programme")
+    else:
+        form = ProgrammeForm(instance=programme)
+
+    return render(
+        request,
+        "campagnes/mon_programme.html",
+        {"form": form, "programme": programme, "modifiable": modifiable},
     )
