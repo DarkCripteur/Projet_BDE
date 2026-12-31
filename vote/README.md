@@ -1,0 +1,29 @@
+# Application vote
+
+Responsable : Mame Awa
+
+Gère le bulletin et l'enregistrement du vote d'un étudiant.
+
+## Modèle
+
+`Bulletin` : election, candidature (vide = vote blanc), jour du vote.
+
+Le bulletin n'a **aucun lien vers l'électeur** et ne garde pas l'heure précise du vote, seulement le jour. C'est ce qui garantit l'anonymat.
+
+## Pages
+
+| Adresse | Accès | Contenu |
+|---|---|---|
+| `/vote/` | Étudiant inscrit | Une carte par liste validée, plus le vote blanc, avec confirmation |
+| `/vote/confirmation/` | Connecté | Message de confirmation, sans rappel du choix |
+
+## Règles respectées
+
+- **R1** : seuls les étudiants inscrits sur la liste électorale peuvent voter.
+- **R2** : un seul vote par étudiant, définitif. Le champ `a_vote` de `InscriptionElectorale` est vérifié, puis verrouillé (`select_for_update`) dans une transaction pour résister au double clic.
+- **R3** : le vote n'est possible que si l'élection est au statut « vote ouvert » et dans la plage horaire fixée.
+- **R5** : `a_vote` et le bulletin sont enregistrés dans la même transaction, sans lien entre les deux tables. Le choix n'est jamais réaffiché.
+
+## Tests
+
+`python -m pytest vote`
