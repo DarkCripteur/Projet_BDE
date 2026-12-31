@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-3">Voter</h1>
+<div class="alert alert-warning">
+  Votre vote est unique, définitif et anonyme.
+</div>
+
+<form method="post" onsubmit="return confirm('Confirmer votre vote ? Il est définitif.');">
+  {% csrf_token %}
+  {% for l in listes %}
+    <div class="card mb-2">
+      <label class="card-body d-flex align-items-center gap-3 mb-0">
+        <input type="radio" name="choix" value="{{ l.pk }}" required>
+        <span><strong>{{ l.nom_liste }}</strong><br>{{ l.slogan }}</span>
+      </label>
+    </div>
+  {% endfor %}
+  <div class="card mb-3">
+    <label class="card-body d-flex align-items-center gap-3 mb-0">
+      <input type="radio" name="choix" value="blanc" required>
+      <strong>Vote blanc</strong>
+    </label>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Confirmer mon vote</button>
+</form>
+{% endblock %}
