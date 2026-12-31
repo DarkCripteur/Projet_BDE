@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Validation</h1>
+
+<h2 class="h4">Listes en attente</h2>
+{% for c in candidatures %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ c.nom_liste }}</h5>
+      <p class="mb-1">{{ c.slogan }}</p>
+      <p class="text-muted">Directeur : {{ c.directeur.get_full_name|default:c.directeur.username }}</p>
+      <form method="post" class="d-inline">
+        {% csrf_token %}
+        <input type="hidden" name="type" value="candidature">
+        <input type="hidden" name="pk" value="{{ c.pk }}">
+        <button name="action" value="valider" class="btn btn-success">Valider</button>
+        <button name="action" value="refuser" class="btn btn-outline-danger">Refuser</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">Aucune liste en attente.</p>
+{% endfor %}
+
+<h2 class="h4 mt-5">Programmes en attente</h2>
+{% for p in programmes %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ p.candidature.nom_liste }}</h5>
+      <p><strong>Résumé :</strong> {{ p.resume }}</p>
+      <p><strong>Axes :</strong> {{ p.axes|linebreaksbr }}</p>
+      {% if p.document_pdf %}
+        <p><a href="{{ p.document_pdf.url }}" target="_blank" rel="noopener">Voir le PDF</a></p>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="type" value="programme">
+        <input type="hidden" name="pk" value="{{ p.pk }}">
+        <textarea name="commentaire" class="form-control mb-2" rows="2"
+                  placeholder="Commentaire (obligatoire pour demander une correction)"></textarea>
+        <button name="action" value="valider" class="btn btn-success">Valider</button>
+        <button name="action" value="corriger" class="btn btn-warning">Demander une correction</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">Aucun programme en attente.</p>
+{% endfor %}
+{% endblock %}

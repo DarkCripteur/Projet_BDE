@@ -58,6 +58,8 @@ def ma_liste(request):
             candidature = form.save(commit=False)
             if "soumettre" in request.POST:
                 candidature.statut = Candidature.Statut.SOUMISE
+            else:
+                candidature.statut = Candidature.Statut.BROUILLON
             candidature.save()
             messages.success(request, "Votre liste a été enregistrée.")
             return redirect("campagnes:ma_liste")
@@ -69,8 +71,6 @@ def ma_liste(request):
         "campagnes/ma_liste.html",
         {"form": form, "candidature": candidature, "modifiable": modifiable},
     )
-
-
 
 
 @login_required
@@ -90,6 +90,8 @@ def mon_programme(request):
             programme = form.save(commit=False)
             if "soumettre" in request.POST:
                 programme.statut_validation = Programme.Validation.SOUMIS
+            else:
+                programme.statut_validation = Programme.Validation.BROUILLON
             programme.save()
             messages.success(request, "Votre programme a été enregistré.")
             return redirect("campagnes:mon_programme")
@@ -100,4 +102,57 @@ def mon_programme(request):
         request,
         "campagnes/mon_programme.html",
         {"form": form, "programme": programme, "modifiable": modifiable},
+    )
+
+
+@login_required
+def validation(request):
+    if request.user.role != "admin":
+        raise PermissionDenied
+
+    if request.method == "POST":
+        type_objet = request.POST.get("type")
+        action = request.POST.get("action")
+        commentaire = request.POST.get("commentaire", "").strip()
+
+        if type_objet == "candidature":
+            candidature = get_object_or_404(Candidature, pk=request.POST.get("pk"))
+            if action == "valider":
+                candidature.statut = Candidature.Statut.VALIDEE
+                candidature.save()
+                messages.success(request, "Liste validée.")
+            elif action == "refuser":
+                candidature.statut = Candidature.Statut.REFUSEE
+                candidature.save()
+                messages.success(request, "Liste refusée.")
+
+        elif type_objet == "programme":
+            programme = get_object_or_404(Programme, pk=request.POST.get("pk"))
+            if action == "valider":
+                programme.statut_validation = Programme.Validation.VALIDE
+                programme.commentaire_admin = ""
+                programme.save()
+                messages.success(request, "Programme validé.")
+            elif action == "corriger":
+                if not commentaire:
+                    messages.error(request, "Un commentaire est obligatoire.")
+                else:
+                    programme.statut_validation = Programme.Validation.A_CORRIGER
+                    programme.commentaire_admin = commentaire
+                    programme.save()
+                    messages.success(request, "Correction demandée.")
+
+        return redirect("campagnes:validation")
+
+    candidatures = Candidature.objects.filter(
+        statut=Candidature.Statut.SOUMISE
+    ).select_related("election", "directeur")
+    programmes = Programme.objects.filter(
+        statut_validation=Programme.Validation.SOUMIS
+    ).select_related("candidature")
+
+    return render(
+        request,
+        "campagnes/validation.html",
+        {"candidatures": candidatures, "programmes": programmes},
     )
