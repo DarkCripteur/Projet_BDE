@@ -1,0 +1,70 @@
+{# Tableau de bord de l'etudiant. Vue : accueil (elections/views.py). #}
+{% extends "base_espace.html" %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<section class="accueil-espace mb-4">
+    <div>
+        <h1>Bonjour, {{ user.first_name|default:user.username }}</h1>
+        <p class="mt-2">Votre espace etudiant, toujours avec vous.</p>
+    </div>
+    {% include "includes/urne.html" %}
+</section>
+
+<section class="card mb-4">
+    <div class="card-body d-flex flex-wrap flex-sm-nowrap gap-3">
+        <span class="pastille"><i class="bi bi-calendar-event"></i></span>
+        <div class="flex-grow-1">
+            {% if not election %}
+                <h2 class="mb-2">Aucune election en cours</h2>
+                <p class="mb-0 discret">La prochaine election apparaitra ici des l'ouverture de la campagne.</p>
+            {% else %}
+                {% include "includes/statut.html" %}
+                <h2 class="mt-2 mb-1">{{ election.titre }}</h2>
+                <p class="discret">Annee universitaire {{ election.annee_universitaire }}</p>
+
+                {% if election.statut == "campagne" %}
+                    <p class="mb-0">Le vote commence le {{ election.debut_vote|date:"l j F Y a H:i" }}, dans :</p>
+                    {% include "elections/_rebours.html" with echeance=election.debut_vote %}
+                    <div class="actions"><a class="btn btn-primary" href="{% url 'campagnes:liste' %}">Consulter les listes <i class="bi bi-arrow-right"></i></a></div>
+                {% elif election.statut == "vote_ouvert" %}
+                    {% if inscription.a_vote %}
+                        <p>Votre vote est enregistre. Merci de votre participation.</p>
+                        <a class="btn btn-outline-primary" href="{% url 'vote:confirmation' %}">Voir ma reference de participation</a>
+                    {% elif election.vote_possible and inscription %}
+                        <p class="mb-0">Le vote est ouvert. Il se termine dans :</p>
+                        {% include "elections/_rebours.html" with echeance=election.fin_vote %}
+                        <a class="btn btn-primary" href="{% url 'vote:voter' %}"><i class="bi bi-check2-square"></i> Voter</a>
+                    {% elif inscription %}
+                        <p class="mb-0">Le vote est ferme a cette heure. Horaires : du {{ election.debut_vote|date:"j F, H:i" }} au {{ election.fin_vote|date:"j F, H:i" }}.</p>
+                    {% endif %}
+                {% elif election.statut == "cloture" %}
+                    <p class="mb-0">Le vote est termine. Les resultats seront publies apres le depouillement.</p>
+                {% else %}
+                    <a class="btn btn-primary" href="{% url 'resultats:publics' election.pk %}">Voir les resultats <i class="bi bi-arrow-right"></i></a>
+                {% endif %}
+
+                {% if user.est_etudiant and not inscription and not election.est_depouillable %}
+                    <div class="info info-attention mt-3">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <p>Vous n'etes pas inscrit sur la liste electorale. Contactez l'administration.</p>
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<h2 class="mb-3">Acces rapides</h2>
+<div class="row g-3">
+    <div class="col-sm-6"><a class="card card-body raccourci flex-row" href="{% url 'campagnes:liste' %}">
+        <span class="pastille"><i class="bi bi-people"></i></span><span><strong>Listes candidates</strong><small>Decouvrir les listes</small></span></a></div>
+    <div class="col-sm-6"><a class="card card-body raccourci flex-row" href="{% url 'campagnes:programmes' %}">
+        <span class="pastille"><i class="bi bi-book"></i></span><span><strong>Programmes</strong><small>Lire les propositions</small></span></a></div>
+    <div class="col-sm-6"><a class="card card-body raccourci flex-row" href="{% url 'vote:voter' %}">
+        <span class="pastille"><i class="bi bi-check2-square"></i></span><span><strong>Voter</strong><small>Participer au scrutin</small></span></a></div>
+    <div class="col-sm-6"><a class="card card-body raccourci flex-row" href="{% url 'resultats:liste' %}">
+        <span class="pastille"><i class="bi bi-bar-chart"></i></span><span><strong>Resultats</strong><small>Consulter les resultats</small></span></a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{# Page « Nos missions ». Route : config/urls.py. #}
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Nos missions{% endblock %}
+
+{% block pleine_largeur %}
+<section class="banniere banniere-page">
+    <img src="{% static 'images/campus.webp' %}" alt="">
+    <div class="container">
+        <h1>Nos missions</h1>
+        <p class="mb-0">Des engagements concrets pour accompagner, representer et dynamiser la communaute etudiante.</p>
+    </div>
+</section>
+
+<section class="partie">
+    <div class="container">
+        <div class="d-grid gap-4">
+            <article class="card" id="representation"><div class="card-body mission">
+                <span class="pastille"><i class="bi bi-people"></i></span>
+                <div>
+                    <h2>Representation etudiante</h2>
+                    <p>Le BDE contribue a porter la voix des etudiants et a favoriser la prise en compte de leurs preoccupations.</p>
+                </div>
+                <img src="{% static 'images/mission-representation.webp' %}" alt="">
+            </div></article>
+            <article class="card" id="cohesion"><div class="card-body mission">
+                <span class="pastille"><i class="bi bi-heart"></i></span>
+                <div>
+                    <h2>Cohesion et solidarite</h2>
+                    <p>Favoriser les relations entre etudiants et developper un esprit de communaute au sein de l'etablissement.</p>
+                </div>
+                <img src="{% static 'images/mission-cohesion.webp' %}" alt="">
+            </div></article>
+            <article class="card" id="dialogue"><div class="card-body mission">
+                <span class="pastille"><i class="bi bi-chat-dots"></i></span>
+                <div>
+                    <h2>Dialogue et ecoute</h2>
+                    <p>Creer des espaces d'echange et encourager la communication entre les etudiants et leurs representants.</p>
+                </div>
+                <img src="{% static 'images/mission-dialogue.webp' %}" alt="">
+            </div></article>
+            <article class="card" id="initiatives"><div class="card-body mission">
+                <span class="pastille"><i class="bi bi-rocket-takeoff"></i></span>
+                <div>
+                    <h2>Initiatives etudiantes</h2>
+                    <p>Encourager les propositions et les projets qui enrichissent la vie etudiante et valorisent les talents de chacun.</p>
+                </div>
+                <img src="{% static 'images/mission-initiatives.webp' %}" alt="">
+            </div></article>
+        </div>
+
+        <div class="appel mt-5">
+            <h2>Ensemble, faisons vivre notre communaute.</h2>
+            <p class="my-3">La participation et l'engagement de chacun contribuent a construire une meilleure experience etudiante.</p>
+            <a class="btn btn-light" href="{% url 'mon_espace' %}">Acceder a mon espace <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

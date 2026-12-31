@@ -1,0 +1,8 @@
+{# Graphique en barres, sans script : la largeur vient de config/admin.py. #}
+{% if barres %}
+    <dl class="barres">
+        {% for barre in barres %}
+            <div><dt>{{ barre.nom }}</dt><dd><span style="width: {{ barre.largeur }}"></span></dd><dd>{{ barre.valeur|floatformat:"-2" }}{{ unite }}</dd></div>
+        {% endfor %}
+    </dl>
+{% else %}<p>{{ vide }}</p>{% endif %}

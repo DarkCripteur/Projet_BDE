@@ -1,0 +1,18 @@
+{% load static %}
+{# Urne en 3D dessinee en CSS (voir style.css). #}
+<div class="urne" role="img" aria-label="Une urne transparente ou tombent des enveloppes de vote">
+    <div class="urne-scene">
+        <span class="urne-socle"></span>
+        <div class="urne-boite">
+            <span class="urne-fond"></span>
+            <span class="lettre"></span><span class="lettre"></span><span class="lettre"></span>
+            <span class="lettre"></span><span class="lettre"></span><span class="lettre"></span>
+            <span class="lettre lettre-tombe"></span>
+            <span class="paroi"><img src="{% static 'images/logo-dit-marine.png' %}" alt=""></span><span class="paroi cote"></span>
+            <span class="paroi"></span><span class="paroi cote"></span>
+            <span class="bord"></span><span class="bord cote"></span>
+            <span class="bord"></span><span class="bord cote"></span>
+            <span class="urne-dessus"></span>
+        </div>
+    </div>
+</div>

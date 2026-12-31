@@ -1,0 +1,48 @@
+{# Resultats d'une election. Vue : resultats_publics. #}
+{% extends user.is_authenticated|yesno:"base_espace.html,base_public.html" %}
+
+{% block title %}Resultats {{ election.annee_universitaire }}{% endblock %}
+
+{% block content %}
+<a class="retour" href="{% url 'resultats:liste' %}"><i class="bi bi-arrow-left"></i> Tous les resultats</a>
+<div class="titre-page">
+    <i class="bi bi-bar-chart"></i>
+    <div><h1>Resultats de l'election</h1><p>{{ election.titre }} {{ election.annee_universitaire }}</p></div>
+</div>
+<div class="info info-reussite mb-4"><i class="bi bi-check-circle"></i><p>Resultats publies le {{ publication.date_publication|date:"j F Y a H:i" }}</p></div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <section class="card h-100"><div class="card-body">
+            <h2>Repartition des bulletins</h2>
+            <div class="row align-items-center g-4">
+                <div class="col-md-5">
+                    <div class="graphique">
+                        <div class="anneau-voix" style="background: {{ anneau }}" role="img" aria-label="Part de chaque liste. Les chiffres sont dans le tableau voisin."></div>
+                        <div class="total"><strong class="chiffres">{{ total_bulletins }}</strong><span>bulletin{{ total_bulletins|pluralize }}</span></div>
+                    </div>
+                </div>
+                <div class="col-md-7">{% include "resultats/_tableau.html" with avec_reperes=True %}</div>
+            </div>
+        </div></section>
+    </div>
+    <div class="col-lg-4">
+        <section class="trophee">
+            <i class="bi bi-trophy-fill"></i>
+            {% if liste_elue %}
+                <h2>{{ liste_elue.nom }}</h2>
+                <p class="mb-1">Liste elue avec {{ liste_elue.pourcentage|floatformat:"-2" }} % des bulletins</p>
+                <p class="discret mb-0">{{ liste_elue.voix }} voix sur {{ total_bulletins }}</p>
+            {% elif egalite %}
+                <h2>Egalite</h2>
+                <p class="mb-0">Aucune liste elue : {% for liste in egalite %}{{ liste.nom }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+            {% else %}
+                <h2>Aucune voix exprimee</h2>
+                <p class="mb-0">Aucune liste n'a recu de bulletin.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+
+{% include "resultats/_chiffres.html" %}
+{% endblock %}

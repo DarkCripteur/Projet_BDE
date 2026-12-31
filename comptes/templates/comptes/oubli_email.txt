@@ -1,0 +1,8 @@
+{% autoescape off %}Bonjour {{ user.nom_affiche }},
+
+Pour choisir un nouveau mot de passe sur BDE-Vote, ouvrez ce lien :
+{{ protocol }}://{{ domain }}{% url 'comptes:oubli_nouveau' uidb64=uid token=token %}
+
+Si vous n'avez rien demande, ignorez ce message : votre mot de passe ne change pas.
+
+BDE-Vote, Dakar Institute of Technology{% endautoescape %}

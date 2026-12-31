@@ -1,0 +1,71 @@
+{# Tableau de bord de l'admin. Donnees : config/admin.py. #}
+{% extends "admin/base_site.html" %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}<h1><i class="bi bi-pie-chart-fill"></i> Tableau de bord</h1>{% endblock %}
+
+{% block content %}
+<nav class="acces" aria-label="Actions rapides">
+    <a href="{% url 'admin:elections_election_add' %}"><i class="bi bi-calendar-plus"></i> Nouvelle election</a>
+    <a href="{% if en_cours and not en_cours.est_depouillable %}{% url 'elections:importer' en_cours.pk %}{% else %}{% url 'admin:elections_election_changelist' %}{% endif %}"><i class="bi bi-file-earmark-arrow-up"></i> Importer des etudiants</a>
+    <a href="{% url 'admin:comptes_utilisateur_add' %}?role=directeur"><i class="bi bi-person-plus"></i> Nouveau directeur</a>
+    <a href="{% url 'admin:campagnes_candidature_add' %}"><i class="bi bi-people"></i> Nouvelle liste candidate</a>
+</nav>
+
+<div class="compteurs">
+    <a href="{% url 'admin:comptes_utilisateur_changelist' %}?role__exact=etudiant"><i class="bi bi-mortarboard"></i><span>Etudiants<strong>{{ nb_etudiants }}</strong></span></a>
+    <a href="{% url 'admin:elections_election_changelist' %}"><i class="bi bi-calendar-event"></i><span>Elections<strong>{{ nb_elections }}</strong></span></a>
+    <a href="{% url 'admin:campagnes_candidature_changelist' %}"><i class="bi bi-people"></i><span>Listes candidates<strong>{{ nb_listes }}</strong></span></a>
+    <a href="{% url 'admin:comptes_utilisateur_changelist' %}?role__exact=directeur"><i class="bi bi-person-badge"></i><span>Directeurs<strong>{{ nb_directeurs }}</strong></span></a>
+</div>
+
+{% if en_cours %}
+    <section class="panneau">
+        <div class="panneau-titre">
+            <h2>{{ en_cours }}</h2>
+            <a class="action" href="{% url 'admin:elections_election_change' en_cours.pk %}">Gerer cette election</a>
+        </div>
+        <dl class="mesures">
+            <div><dt>Statut</dt><dd>{{ en_cours.get_statut_display }}</dd></div>
+            <div><dt>Inscrits</dt><dd>{{ participation.inscrits }}</dd></div>
+            <div><dt>Votants</dt><dd>{{ participation.votants }}</dd></div>
+            <div><dt>Participation</dt><dd>{{ participation.taux|floatformat:"-2" }} %</dd></div>
+        </dl>
+    </section>
+{% else %}
+    <section class="panneau">
+        <h2>Aucune election enregistree</h2>
+        <p>Creez l'election et son calendrier, importez les etudiants, puis enregistrez les listes candidates.</p>
+        <a class="action" href="{% url 'admin:elections_election_add' %}">Creer une election</a>
+    </section>
+{% endif %}
+
+<section class="panneau" id="a-valider">
+    <h2>A valider</h2>
+    <ul class="a-valider">
+        {% for liste in listes_a_valider %}
+            <li><i class="bi bi-people"></i><span><strong>{{ liste.nom_liste }}</strong> Liste candidate de {{ liste.directeur.nom_affiche }}</span>
+                <a class="action action-claire" href="{% url 'admin:campagnes_candidature_change' liste.pk %}">Examiner la liste</a></li>
+        {% endfor %}
+        {% for programme in programmes_a_valider %}
+            <li><i class="bi bi-book"></i><span><strong>{{ programme.candidature.nom_liste }}</strong> Programme electoral</span>
+                <a class="action action-claire" href="{% url 'admin:campagnes_programme_change' programme.pk %}">Lire le programme</a></li>
+        {% endfor %}
+        {% if not listes_a_valider and not programmes_a_valider %}<li>Aucun dossier en attente.</li>{% endif %}
+    </ul>
+</section>
+
+<div class="deux-colonnes">
+    <section class="panneau">
+        <h2>Participation par election</h2>
+        {% include "admin/barres.html" with barres=taux_par_election unite=" %" vide="Le graphique apparaitra avec la premiere election." %}
+    </section>
+    <section class="panneau">
+        <h2>Etudiants par filiere</h2>
+        {% include "admin/barres.html" with barres=etudiants_par_filiere vide="Aucune filiere renseignee pour le moment." %}
+    </section>
+</div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

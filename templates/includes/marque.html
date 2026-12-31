@@ -1,0 +1,6 @@
+{% load static %}
+{# Logo du DIT et nom du site. Il mene a l'accueil. #}
+<a class="marque {{ style }}" href="{% url 'accueil' %}">
+    <img src="{% static logo %}" alt="Dakar Institute of Technology">
+    <span>BDE-Vote<small>Bureau des Etudiants</small></span>
+</a>

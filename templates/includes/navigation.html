@@ -1,0 +1,44 @@
+{% load static %}
+{# Barre laterale et barre du haut, communes aux trois espaces. #}
+<input type="checkbox" id="reduire-menu" aria-label="Reduire le menu" {% if request.COOKIES.menu == "reduit" %}checked{% endif %}>
+
+<aside popover id="menu-lateral" class="lateral" aria-label="Menu">
+    <div class="lateral-tete">
+        <a href="{% url 'mon_espace' %}">
+            <img class="logo-entier" src="{% static 'images/logo-dit-blanc.png' %}" alt="Dakar Institute of Technology">
+            <img class="logo-sigle" src="{% static 'images/sigle-dit.png' %}" alt="DIT">
+        </a>
+        <button type="button" class="fermer" popovertarget="menu-lateral" popovertargetaction="hide" aria-label="Fermer le menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <nav>{% include "includes/menu.html" %}</nav>
+    <div class="lateral-pied">
+        <a href="{% url 'comptes:profil' %}" title="Mon profil" {% if request.resolver_match.view_name == "comptes:profil" %}aria-current="page"{% endif %}>
+            <b class="initiales" aria-hidden="true">{{ user.initiales }}</b>
+            <span>{{ user.nom_affiche }}<small>{{ user.get_role_display }}</small></span>
+        </a>
+        <form method="post" action="{% url 'comptes:deconnexion' %}">
+            {% csrf_token %}
+            <button type="submit" title="Deconnexion"><i class="bi bi-box-arrow-right"></i><span>Deconnexion</span></button>
+        </form>
+    </div>
+</aside>
+
+<header class="bandeau">
+    <label for="reduire-menu" class="bouton-menu sur-pc" title="Ouvrir ou reduire le menu"><i class="bi bi-layout-sidebar"></i></label>
+    {% if not user.est_etudiant %}
+        <button type="button" class="bouton-menu sur-mobile" popovertarget="menu-lateral" aria-label="Ouvrir le menu"><i class="bi bi-list"></i></button>
+    {% endif %}
+    <a class="bandeau-logo sur-mobile" href="{% url 'mon_espace' %}"><img src="{% static 'images/logo-dit-marine.png' %}" alt="Dakar Institute of Technology"></a>
+    <a class="voir-site" href="{% url 'accueil' %}" title="Voir le site"><i class="bi bi-globe2"></i><span>Voir le site</span></a>
+    {% if user.est_admin %}
+        <a class="cloche" href="{% url 'admin:index' %}#a-valider" aria-label="Dossiers a valider : {{ nb_a_valider }}">
+            <i class="bi bi-bell"></i>{% if nb_a_valider %}<b>{{ nb_a_valider }}</b>{% endif %}</a>
+    {% elif user.est_directeur %}
+        <a class="cloche" href="{% url 'campagnes:historique' %}" aria-label="{% if correction_demandee %}Une correction est demandee{% else %}Historique du dossier{% endif %}">
+            <i class="bi bi-bell"></i>{% if correction_demandee %}<b>1</b>{% endif %}</a>
+    {% endif %}
+    <a class="compte" href="{% url 'comptes:profil' %}" aria-label="Mon profil">
+        <b class="initiales" aria-hidden="true">{{ user.initiales }}</b>
+        <span>{{ user.nom_affiche }}<small>{{ user.get_role_display }}</small></span>
+    </a>
+</header>

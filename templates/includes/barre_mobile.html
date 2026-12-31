@@ -1,0 +1,8 @@
+{# Barre du bas de l'etudiant, sur telephone et tablette. #}
+<nav class="barre-mobile" aria-label="Navigation mobile">
+    {% url 'elections:accueil' as adresse %}{% if request.path == adresse %}{% include "includes/onglet.html" with actif=True icone="house-door" texte="Accueil" %}{% else %}{% include "includes/onglet.html" with icone="house-door" texte="Accueil" %}{% endif %}
+    {% url 'campagnes:liste' as adresse %}{% if adresse in request.path %}{% include "includes/onglet.html" with actif=True icone="people" texte="Listes" %}{% else %}{% include "includes/onglet.html" with icone="people" texte="Listes" %}{% endif %}
+    {% url 'vote:voter' as adresse %}{% if adresse in request.path %}{% include "includes/onglet.html" with actif=True icone="check2-square" texte="Vote" %}{% else %}{% include "includes/onglet.html" with icone="check2-square" texte="Vote" %}{% endif %}
+    {% url 'resultats:liste' as adresse %}{% if adresse in request.path %}{% include "includes/onglet.html" with actif=True icone="bar-chart" texte="Resultats" %}{% else %}{% include "includes/onglet.html" with icone="bar-chart" texte="Resultats" %}{% endif %}
+    {% url 'comptes:profil' as adresse %}{% if '/comptes/' in request.path %}{% include "includes/onglet.html" with actif=True icone="person" texte="Profil" %}{% else %}{% include "includes/onglet.html" with icone="person" texte="Profil" %}{% endif %}
+</nav>

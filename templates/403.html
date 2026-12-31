@@ -1,0 +1,13 @@
+{# Erreur 403 : la personne n'a pas le bon role. #}
+{% extends "base_public.html" %}
+
+{% block title %}Acces refuse{% endblock %}
+
+{% block content %}
+<div class="vide">
+    <i class="bi bi-shield-lock"></i>
+    <h1>Acces refuse</h1>
+    <p>Cette page est reservee a un autre role que le votre.</p>
+    <a class="btn btn-primary" href="{% url 'accueil' %}">Retour a l'accueil</a>
+</div>
+{% endblock %}

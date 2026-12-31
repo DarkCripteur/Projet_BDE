@@ -1,0 +1,36 @@
+{# Import des etudiants, dans l'admin. Vue : ImportEtudiantsView. #}
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Tableau de bord</a> &rsaquo;
+    <a href="{% url 'admin:elections_election_change' election.pk %}">{{ election }}</a> &rsaquo; Importer des etudiants
+</div>
+{% endblock %}
+
+{% block content %}
+{% if bilan %}
+    <dl class="mesures" role="status">
+        <div><dt>Comptes crees</dt><dd>{{ bilan.crees }}</dd></div>
+        <div><dt>Inscriptions ajoutees</dt><dd>{{ bilan.inscrits }}</dd></div>
+        <div><dt>Deja inscrits</dt><dd>{{ bilan.deja_inscrits }}</dd></div>
+        <div><dt>Lignes en erreur</dt><dd>{{ bilan.erreurs|length }}</dd></div>
+    </dl>
+    {% if bilan.erreurs %}
+        <section class="panneau">
+            <h2>Lignes ignorees</h2>
+            <ul>{% for erreur in bilan.erreurs %}<li>{{ erreur }}</li>{% endfor %}</ul>
+        </section>
+    {% endif %}
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="panneau">
+    {% csrf_token %}
+    <h2>Choisir un fichier CSV ou Excel</h2>
+    <p>Les etudiants sont ajoutes a la liste electorale. Un matricule deja connu n'est pas duplique.
+       Le mot de passe de depart est le matricule : chaque etudiant est invite a le changer.</p>
+    {% include "includes/formulaire.html" %}
+    <button type="submit" class="action">Importer</button>
+    <a class="action action-claire" href="{% url 'admin:elections_inscriptionelectorale_changelist' %}?election__id__exact={{ election.pk }}">Voir la liste electorale</a>
+</form>
+{% endblock %}

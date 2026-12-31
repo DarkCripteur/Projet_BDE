@@ -1,0 +1,11 @@
+{# Bouton de l'admin avec une fenetre de confirmation. #}
+<button type="button" class="action" popovertarget="confirmer">{{ bouton }}</button>
+<div popover id="confirmer" class="fenetre" role="dialog" aria-labelledby="confirmer-titre">
+    <h2 id="confirmer-titre">{{ bouton }} ?</h2>
+    <p>{{ texte }}</p>
+    <form method="post" action="{{ adresse }}">
+        {% csrf_token %}
+        <button type="submit" class="action">Confirmer</button>
+        <button type="button" class="action action-claire" popovertarget="confirmer" popovertargetaction="hide">Annuler</button>
+    </form>
+</div>

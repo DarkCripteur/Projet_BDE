@@ -1,49 +1,144 @@
 # BDE-Vote
 
-Application Django de gestion des elections du Bureau des Etudiants.
-Python 3.12 - Django 5.2 - PostgreSQL - Bootstrap 5
+Application web de gestion des élections du Bureau des Étudiants du Dakar Institute of Technology :
+candidatures, campagne, vote en ligne et publication des résultats.
 
-## Qui fait quoi
+**Technologies :** Python 3.12, Django 5.2, PostgreSQL (Neon), Bootstrap 5. Le site n'utilise pas de JavaScript.
+
+## Sommaire
+
+1. [Installation](#installation)
+2. [Les trois espaces](#les-trois-espaces)
+3. [Déroulement d'une élection](#déroulement-dune-élection)
+4. [Pages du site](#pages-du-site)
+5. [Structure du projet](#structure-du-projet)
+6. [Tests](#tests)
+7. [Équipe et branches](#équipe-et-branches)
+8. [Règles de travail](#règles-de-travail)
+
+## Installation
+
+Il faut Python, Git et une connexion Internet, car la base de données est en ligne.
+
+**1. Récupérer le projet**
+
+```bash
+git clone https://github.com/DarkCripteur/Projet_BDE.git
+cd Projet_BDE
+git checkout develop
+```
+
+**2. Créer et activer l'environnement**
+
+```bash
+python -m venv venv
+venv\Scripts\activate            # Windows
+source venv/bin/activate         # Mac ou Linux
+```
+
+**3. Installer les dépendances**
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Préparer la configuration**
+
+Copier `.env.example` en `.env`, puis renseigner :
+
+| Variable | Rôle |
+|---|---|
+| `SECRET_KEY` | Clé secrète de Django |
+| `DATABASE_URL` | Adresse de la base Neon, à demander à Fustel en privé |
+| `EMAIL_URL`, `DEFAULT_FROM_EMAIL` | Facultatif : envoi réel des e-mails |
+
+Sans réglage d'e-mail, le lien « mot de passe oublié » s'affiche dans le terminal.
+
+**5. Lancer le site**
+
+```bash
+python manage.py runserver
+```
+
+Le site s'ouvre sur http://127.0.0.1:8000.
+
+> La base est commune au groupe : les tables et le compte administrateur existent déjà.
+> Il ne faut donc pas lancer `migrate`.
+
+## Les trois espaces
+
+| Rôle | Espace | Ce qu'il y fait |
+|---|---|---|
+| Administrateur | `/admin/` | Élections, étudiants, directeurs, validation des listes, dépouillement |
+| Directeur de campagne | `/campagnes/tableau-de-bord/` | Fiche de sa liste, membres, programme, soumission, suivi |
+| Étudiant | `/elections/` | Listes, programmes, vote, résultats |
+
+La connexion est la même pour tous : `/comptes/connexion/`, avec le matricule (ou l'identifiant) ou l'e-mail.
+Chacun arrive ensuite dans son espace.
+
+## Déroulement d'une élection
+
+1. **Préparation :** l'administrateur crée l'élection, importe les étudiants (CSV ou Excel) et crée les directeurs.
+2. **Campagne :** il crée une liste candidate pour chaque directeur, puis lance la campagne.
+3. **Dossiers :** le directeur complète et soumet son dossier. L'administrateur le valide, le refuse ou demande une correction.
+4. **Vote :** l'administrateur ouvre le vote. Le calendrier, les listes et les programmes sont alors figés.
+5. **Bulletin :** chaque étudiant inscrit vote une seule fois. Le bulletin n'est relié à personne.
+6. **Résultats :** après la clôture, l'administrateur vérifie le dépouillement, l'exporte en PDF ou Excel et publie les résultats.
+
+## Pages du site
+
+| Adresse | Accès |
+|---|---|
+| `/`, `/a-propos/`, `/nos-missions/` | Tous |
+| `/comptes/connexion/`, `/comptes/mot-de-passe/oublie/` | Tous |
+| `/resultats/`, `/resultats/<id>/` | Tous, aucun chiffre avant la publication |
+| `/mon-espace/`, `/comptes/profil/` | Connectés |
+| `/campagnes/` | Connectés, listes validées seulement |
+| `/elections/`, `/vote/` | Étudiants inscrits |
+| `/campagnes/tableau-de-bord/`, `/campagnes/ma-liste/` | Directeur, sur sa liste seulement |
+| `/admin/`, `/elections/importer/<id>/`, `/resultats/admin/<id>/` | Administrateur |
+
+## Structure du projet
+
+```
+config/        réglages, routes principales, admin de Django, pages publiques
+comptes/       utilisateurs, connexion, rôles
+elections/     calendrier, liste électorale, import, étapes du vote
+campagnes/     listes candidates, membres, programmes, suivi du dossier
+vote/          vote unique et bulletins anonymes
+resultats/     dépouillement, publication, exports
+templates/     modèles de pages, pages d'erreur, morceaux communs, habillage de l'admin
+locale/        textes français de Django, sans accents
+static/        css (commun, site, admin et mobile) et images
+```
+
+## Tests
+
+```bash
+python -m pytest                 # tous les tests
+python -m pytest resultats       # une seule application
+ruff check .                     # style du code
+```
+
+Les tests utilisent une base temporaire en mémoire : ils ne touchent jamais la base Neon.
+
+## Équipe et branches
 
 | Membre | Applications | Branche |
 |---|---|---|
-| Samir | comptes, elections | `samir/comptes-elections` |
-| Mame Awa | campagnes, vote | `mame-awa/campagnes-vote` |
-| Fustel | resultats + base.html + integration | `fustel/resultats-front` |
+| Samir | `comptes`, `elections` | `samir/comptes-elections` |
+| Mame Awa | `campagnes`, `vote` | `mame-awa/campagnes-vote` |
+| Fustel | `resultats`, interface commune, intégration | `fustel/resultats-front` |
 
-Branches communes : 
-`develop`: Version de test du projet
-`main`: version stable pour le rendu de l'application.
-`samir/comptes-elections` : Branche de samir
-`mame-awa/campagnes-vote` : Branche de awa
- `fustel/resultats-front` : branche de fustel
-## Installer le projet
+| Branche commune | Usage |
+|---|---|
+| `develop` | Version de test, où le travail du groupe est réuni |
+| `main` | Version stable pour le rendu |
 
-1. Creer l'environnement : `python -m venv venv`
-2. L'activer : `venv\Scripts\activate` (Windows) ou `source venv/bin/activate` (Mac/Linux)
-3. Installer : `pip install -r requirements.txt`
-4. Copier `.env.example` en `.env` et mettre la vraie `DATABASE_URL` (donnee par Fustel)
-5. Lancer : `python manage.py runserver`, puis ouvrir http://127.0.0.1:8000
+## Règles de travail
 
-## Regles simples
-
-- Une seule base de donnees pour tout le groupe (celle de `DATABASE_URL`).
-- On travaille seulement dans ses propres dossiers.
-- `makemigrations` sur sa branche ; `migrate` sur la base commune seulement par Fustel, depuis `develop`.
+- Chacun travaille sur sa branche et dans ses propres dossiers.
+- Seul Fustel lance `migrate` sur la base commune, depuis `develop`.
 - Les chemins d'une application s'ajoutent dans son `urls.py`, pas dans `config/urls.py`.
-- Le fichier `.env` ne va jamais sur Git.
-
-## Structure
-
-```
-bde_vote/
-  config/        reglages du projet (settings.py, urls.py)
-  comptes/       Samir
-  elections/     Samir
-  campagnes/     Mame Awa
-  vote/          Mame Awa
-  resultats/     Fustel
-  templates/     base.html (page commune) et accueil.html
-  static/        css et js communs
-  fixtures/      donnees de test communes
-```
+- Dans le CSS, les couleurs s'écrivent par leur nom (`midnightblue`, `royalblue`).
+- Le fichier `.env` et les mots de passe ne vont jamais sur Git.

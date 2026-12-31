@@ -1,0 +1,29 @@
+{# Affichee quand la personne ne peut pas voter. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Voter{% endblock %}
+
+{% block content %}
+<div class="titre-page"><i class="bi bi-check2-square"></i><h1>Voter</h1></div>
+<div class="card"><div class="vide">
+    <i class="bi bi-lock"></i>
+    {% if not election %}
+        <h2>Aucune election en cours</h2>
+        <p>Le bulletin de vote apparaitra ici le jour de l'election.</p>
+    {% elif not user.est_etudiant %}
+        <h2>Vote reserve aux etudiants</h2>
+        <p>Seuls les etudiants inscrits sur la liste electorale peuvent voter.</p>
+    {% elif election.est_depouillable %}
+        <h2>Le vote est termine</h2>
+        <p>Consultez les resultats des leur publication.</p>
+        <a class="btn btn-primary" href="{% url 'resultats:publics' election.pk %}">Voir les resultats</a>
+    {% elif not inscription %}
+        <h2>Vous n'etes pas inscrit</h2>
+        <p>Votre nom ne figure pas sur la liste electorale. Contactez l'administration.</p>
+    {% else %}
+        <h2>Le vote n'est pas ouvert</h2>
+        <p>Vous pourrez voter du {{ election.debut_vote|date:"j F Y a H:i" }} au {{ election.fin_vote|date:"j F Y a H:i" }}.</p>
+        <a class="btn btn-primary" href="{% url 'campagnes:liste' %}">Decouvrir les listes</a>
+    {% endif %}
+</div></div>
+{% endblock %}

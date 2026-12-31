@@ -7,3 +7,9 @@ staticfiles/
 db.sqlite3
 .vscode/
 .idea/
+explication.md
+.pytest_cache/
+.ruff_cache/
+.explication
+
+*.pdf

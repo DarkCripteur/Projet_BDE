@@ -1,0 +1,38 @@
+{# Le directeur modifie sa liste. Vue : ma_liste. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Fiche de ma liste{% endblock %}
+
+{% block content %}
+<div class="titre-page">
+    <i class="bi bi-card-heading"></i>
+    <div>
+        <h1>Fiche de ma liste</h1>
+        <p>Completez les informations de votre liste.</p>
+    </div>
+    <span class="statut statut-{{ candidature.statut }}">{{ candidature.get_statut_display }}</span>
+</div>
+
+{% include "campagnes/_avertissement.html" with statut=candidature.statut libelle=candidature.get_statut_display %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                {% include "includes/embleme.html" with liste=candidature taille="embleme-grand mb-3" %}
+                {% include "includes/champ.html" with champ=form.logo %}
+            </div></div>
+        </div>
+        <div class="col-md-8">
+            <div class="card h-100"><div class="card-body">
+                {% include "includes/champ.html" with champ=form.nom_liste %}
+                {% include "includes/champ.html" with champ=form.slogan %}
+                {% if candidature.election.est_modifiable %}
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Enregistrer les modifications</button>
+                {% endif %}
+            </div></div>
+        </div>
+    </div>
+</form>
+{% endblock %}

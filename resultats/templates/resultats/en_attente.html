@@ -1,0 +1,20 @@
+{# Affichee tant que les resultats ne sont pas publies. #}
+{% extends user.is_authenticated|yesno:"base_espace.html,base_public.html" %}
+
+{% block title %}Resultats a venir{% endblock %}
+
+{% block content %}
+<div class="card"><div class="vide">
+    <i class="bi bi-hourglass-split"></i>
+    <h1>Resultats disponibles apres la cloture</h1>
+    <p>
+        {{ election.titre }} {{ election.annee_universitaire }}.
+        {% if election.statut == "cloture" %}
+            Le vote est termine. L'administration verifie les chiffres avant de les publier.
+        {% else %}
+            Le vote se termine le {{ election.fin_vote|date:"j F Y a H:i" }}. Aucun chiffre n'est affiche avant.
+        {% endif %}
+    </p>
+    <a class="btn btn-primary" href="{% url 'accueil' %}">Retour a l'accueil</a>
+</div></div>
+{% endblock %}

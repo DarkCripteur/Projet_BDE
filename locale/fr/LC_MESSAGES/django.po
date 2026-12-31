@@ -1,0 +1,799 @@
+# Textes francais de Django, sans accents.
+
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr\nPlural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(count)s objet %(name)s a ete modifie avec succes."
+msgstr[1] "%(count)s objets %(name)s ont ete modifies avec succes."
+msgstr[2] "%(count)s objets %(name)s ont ete modifies avec succes."
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s resultat"
+msgstr[1] "%(counter)s resultats"
+msgstr[2] "%(counter)s resultats"
+
+msgid "%(ct_name)s objects don’t have a get_absolute_url() method"
+msgstr "Les objets %(ct_name)s n’ont pas de methode get_absolute_url()"
+
+msgid "%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it may be ambiguous or it may not exist."
+msgstr "La valeur %(datetime)s n’a pas pu etre interpretee dans le fuseau horaire %(current_timezone)s ; elle est peut-etre ambigue ou elle n’existe pas."
+
+msgid "%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr "%(field_label)s doit etre unique pour la partie %(lookup_type)s de %(date_field_label)s."
+
+msgid "%(full_result_count)s total"
+msgstr "%(full_result_count)s resultats"
+
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr "Un objet %(model_name)s avec ce champ %(field_label)s existe deja."
+
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr "Un objet %(model_name)s avec ces champs %(field_labels)s existe deja."
+
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "%(name)s avec l’identifiant  « %(key)s » n’existe pas. Peut-etre a-t-il ete supprime ?"
+
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d annee"
+msgstr[1] "%(num)d ans"
+msgstr[2] "%(num)d ans"
+
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)s selectionne"
+msgstr[1] "Tous les %(total_count)s selectionnes"
+msgstr[2] "Tous les %(total_count)s selectionnes"
+
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr "(champ masque %(name)s) %(error)s"
+
+msgid "0 of %(cnt)s selected"
+msgstr "0 sur %(cnt)s selectionne"
+
+msgid "A user with that username already exists."
+msgstr "Un utilisateur avec ce nom existe deja."
+
+msgid "Add another %(verbose_name)s"
+msgstr "Ajouter un objet %(verbose_name)s supplementaire"
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Apres avoir cree un utilisateur, vous pourrez modifiez davantage de ses options."
+
+msgid "Algerian Arabic"
+msgstr "Arabe algerien"
+
+msgid "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? All of the following related items will be deleted:"
+msgstr "Voulez-vous vraiment supprimer l’objet %(object_name)s « %(escaped_object)s » ? Les elements suivants sont lies a celui-ci et seront aussi supprimes :"
+
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "Voulez-vous vraiment supprimer les objets %(objects_name)s selectionnes ? Tous les objets suivants et les elements lies seront supprimes :"
+
+msgid "Armenian"
+msgstr "Armenien"
+
+msgid "August"
+msgstr "aout"
+
+msgid "Azerbaijani"
+msgstr "Azeri"
+
+msgid "Belarusian"
+msgstr "Bielorusse"
+
+msgid "Boolean (Either True or False)"
+msgstr "Booleen (soit True (vrai) ou False (faux))"
+
+msgid "Boolean (Either True, False or None)"
+msgstr "Booleen (soit None (vide), True (vrai) ou False (faux))"
+
+msgid "Brazilian Portuguese"
+msgstr "Portugais bresilien"
+
+msgid "CSRF verification failed. Request aborted."
+msgstr "La verification CSRF a echoue. La requete a ete interrompue."
+
+msgid "Change selected %(model)s"
+msgstr "Modifier l’objet %(model)s selectionne"
+
+msgid "Clear selection"
+msgstr "Effacer la selection"
+
+msgid "Click here to select the objects across all pages"
+msgstr "Cliquez ici pour selectionner tous les objets sur l’ensemble des pages"
+
+msgid "Comma-separated integers"
+msgstr "Des entiers separes par une virgule"
+
+msgid "Conflicting form data submitted. Please try again."
+msgstr "Conflit detecte dans les donnees de formulaire envoyees. Veuillez essayer a nouveau."
+
+msgid "Constraint “%(name)s” is violated."
+msgstr "La contrainte « %(name)s » n’est pas respectee."
+
+msgid "Content type %(ct_id)s object has no associated model"
+msgstr "L'objet type de contenu %(ct_id)s n'a pas de modele associe"
+
+msgid "Czech"
+msgstr "Tcheque"
+
+msgid "Database error"
+msgstr "Erreur de base de donnees"
+
+msgid "December"
+msgstr "decembre"
+
+msgid "Decimal number"
+msgstr "Nombre decimal"
+
+msgid "Delete selected %(model)s"
+msgstr "Supprimer l’objet %(model)s selectionne"
+
+msgid "Delete selected %(verbose_name_plural)s"
+msgstr "Supprimer les %(verbose_name_plural)s selectionnes"
+
+msgid "Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: %(related_objects)s"
+msgstr "Supprimer l’objet %(class_name)s « %(instance)s » provoquerait la suppression des objets lies et proteges suivants : %(related_objects)s"
+
+msgid "Deleting the %(object_name)s '%(escaped_object)s' would require deleting the following protected related objects:"
+msgstr "Supprimer l’objet %(object_name)s « %(escaped_object)s » provoquerait la suppression des objets lies et proteges suivants :"
+
+msgid "Deleting the %(object_name)s '%(escaped_object)s' would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "Supprimer l’objet %(object_name)s « %(escaped_object)s » provoquerait la suppression des objets qui lui sont lies, mais votre compte ne possede pas la permission de supprimer les types d’objets suivants :"
+
+msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
+msgstr "La suppression des objets %(objects_name)s selectionnes provoquerait la suppression des objets lies et proteges suivants :"
+
+msgid "Deleting the selected %(objects_name)s would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "La suppression des objets %(objects_name)s selectionnes provoquerait la suppression d’objets lies, mais votre compte n’est pas autorise a supprimer les types d’objet suivants :"
+
+msgid "Designates that this user has all permissions without explicitly assigning them."
+msgstr "Precise que l’utilisateur possede toutes les permissions sans les assigner explicitement."
+
+msgid "Designates whether the user can log into this admin site."
+msgstr "Precise si l’utilisateur peut se connecter a ce site d'administration."
+
+msgid "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+msgstr "Precise si l’utilisateur doit etre considere comme actif. Decochez ceci plutot que de supprimer le compte."
+
+msgid "Directory indexes are not allowed here."
+msgstr "Il n’est pas autorise d’afficher le contenu de ce repertoire."
+
+msgid "Disable password-based authentication"
+msgstr "Desactiver l'authentification par mot de passe"
+
+msgid "Disabled"
+msgstr "Desactivee"
+
+msgid "Django Community"
+msgstr "Communaute Django"
+
+msgid "Duration"
+msgstr "Duree"
+
+msgid "Dutch"
+msgstr "Neerlandais"
+
+msgid "Email address"
+msgstr "Adresse electronique"
+
+msgid "Email address:"
+msgstr "Adresse electronique :"
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "Activer l'authentification par mot de passe pour cette personne en definissant un mot de passe."
+
+msgid "Enabled"
+msgstr "Activee"
+
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] "Assurez-vous qu'il n'y a pas plus de %(max)s chiffre apres la virgule."
+msgstr[1] "Assurez-vous qu’il n’y a pas plus de %(max)s chiffres apres la virgule."
+msgstr[2] "Assurez-vous qu’il n’y a pas plus de %(max)s chiffres apres la virgule."
+
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural "Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] "Assurez-vous que ce nom de fichier comporte au plus %(max)d caractere (actuellement %(length)d)."
+msgstr[1] "Assurez-vous que ce nom de fichier comporte au plus %(max)d caracteres (actuellement %(length)d)."
+msgstr[2] "Assurez-vous que ce nom de fichier comporte au plus %(max)d caracteres (actuellement %(length)d)."
+
+msgid "Ensure this value has at least %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at least %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "Assurez-vous que cette valeur comporte au moins %(limit_value)d caractere (actuellement %(show_value)d)."
+msgstr[1] "Assurez-vous que cette valeur comporte au moins %(limit_value)d caracteres (actuellement %(show_value)d)."
+msgstr[2] "Assurez-vous que cette valeur comporte au moins %(limit_value)d caracteres (actuellement %(show_value)d)."
+
+msgid "Ensure this value has at most %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at most %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "Assurez-vous que cette valeur comporte au plus %(limit_value)d caractere (actuellement %(show_value)d)."
+msgstr[1] "Assurez-vous que cette valeur comporte au plus %(limit_value)d caracteres (actuellement %(show_value)d)."
+msgstr[2] "Assurez-vous que cette valeur comporte au plus %(limit_value)d caracteres (actuellement %(show_value)d)."
+
+msgid "Ensure this value is a multiple of step size %(limit_value)s, starting from %(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr "Assurez-vous que cette valeur est un multiple de la taille de pas %(limit_value)s, debutant a %(offset)s, par ex. %(offset)s, %(valid_value1)s, %(valid_value2)s, etc."
+
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "Assurez-vous que cette valeur est superieure ou egale a %(limit_value)s."
+
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr "Assurez-vous que cette valeur est inferieure ou egale a %(limit_value)s."
+
+msgid "Enter a complete value."
+msgstr "Saisissez une valeur complete."
+
+msgid "Enter a valid duration."
+msgstr "Saisissez une duree valide."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Saisissez un nom d’utilisateur valide. Il ne peut contenir que des lettres, des nombres ou les caracteres « @ », « . », « + », « - » et « _ »."
+
+msgid "Enter a valid username. This value may contain only unaccented lowercase a-z and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
+msgstr "Saisissez un nom d’utilisateur valide. Il ne peut contenir que des lettres non accentuees (de a a z ou de A a Z), des nombres ou les caracteres « @ », « . », « + », « - » et « _ »."
+
+msgid "Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or hyphens."
+msgstr "Ce champ ne doit contenir que des caracteres Unicode, des nombres, des tirets bas (_) et des traits d’union."
+
+msgid "Enter only digits separated by commas."
+msgstr "Saisissez uniquement des chiffres separes par des virgules."
+
+msgid "Enter the same password as before, for verification."
+msgstr "Saisissez le meme mot de passe que precedemment, pour verification."
+
+msgid "Esperanto"
+msgstr "Esperanto"
+
+msgid "February"
+msgstr "fevrier"
+
+msgid "File extension “%(extension)s” is not allowed. Allowed extensions are: %(allowed_extensions)s."
+msgstr "L'extension de fichier « %(extension)s » n’est pas autorisee. Les extensions autorisees sont :  %(allowed_extensions)s."
+
+msgid "Filter navigation items"
+msgstr "Filtrer les elements de navigation"
+
+msgid "Floating point number"
+msgstr "Nombre a virgule flottante"
+
+msgid "Foreign Key (type determined by related field)"
+msgstr "Cle etrangere (type defini par le champ lie)"
+
+msgid "Forgotten your login credentials?"
+msgstr "Identifiants de connexion oublies ?"
+
+msgid "Forgotten your password? Enter your email address below, and we’ll email instructions for setting a new one."
+msgstr "Mot de passe perdu ? Saisissez votre adresse electronique ci-dessous et nous vous enverrons les instructions pour en creer un nouveau."
+
+msgid "French"
+msgstr "Francais"
+
+msgid "Georgian"
+msgstr "Georgien"
+
+msgid "Has date"
+msgstr "Possede une date"
+
+msgid "Hebrew"
+msgstr "Hebreu"
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Maintenez appuye « Ctrl », ou « Commande (touche pomme) » sur un Mac, pour en selectionner plusieurs."
+
+msgid "If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or including the “Referrer-Policy: no-referrer” header, please remove them. The CSRF protection requires the “Referer” header to do strict referer checking. If you’re concerned about privacy, use alternatives like <a rel=\"noreferrer\" …> for links to third-party sites."
+msgstr "Si vous utilisez la balise <meta name=\"referrer\" content=\"no-referrer\"> ou que vous incluez l’en-tete « Referrer-Policy: no-referrer », il est preferable de les enlever. La protection CSRF exige que l’en-tete ``Referer`` effectue un controle de referant strict. Si vous vous souciez de la confidentialite, utilisez des alternatives comme <a rel=\"noreferrer\" …> pour les liens vers des sites tiers."
+
+msgid "If you don’t receive an email, please make sure you’ve entered the address you registered with, and check your spam folder."
+msgstr "Si vous ne recevez pas de message, verifiez que vous avez saisi l’adresse avec laquelle vous vous etes enregistre et controlez votre dossier de pourriels."
+
+msgid "If you have configured your browser to disable cookies, please re-enable them, at least for this site, or for “same-origin” requests."
+msgstr "Si vous avez desactive l’envoi des cookies par votre navigateur, veuillez les reactiver au moins pour ce site ou pour les requetes de meme origine (« same-origin »)."
+
+msgid "If you have configured your browser to disable “Referer” headers, please re-enable them, at least for this site, or for HTTPS connections, or for “same-origin” requests."
+msgstr "Si vous avez desactive l’envoi des en-tetes « Referer » par votre navigateur, veuillez les reactiver, au moins pour ce site ou pour les connexions HTTPS, ou encore pour les requetes de meme origine (« same-origin »)."
+
+msgid "In case you’ve forgotten, you are:"
+msgstr "Au cas ou vous l'auriez oublie, vous etes :"
+
+msgid "Indonesian"
+msgstr "Indonesien"
+
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr "Le format « %(format)s » applique a la chaine date « %(datestr)s » n’est pas valide"
+
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "Des elements doivent etre selectionnes afin d’appliquer les actions. Aucun element n’a ete modifie."
+
+msgid "Korean"
+msgstr "Coreen"
+
+msgid "Log in again"
+msgstr "Connectez-vous a nouveau"
+
+msgid "Log out"
+msgstr "Deconnexion"
+
+msgid "Logged out"
+msgstr "Deconnecte"
+
+msgid "Macedonian"
+msgstr "Macedonien"
+
+msgid "ManagementForm data is missing or has been tampered with. Missing fields: %(field_names)s. You may need to file a bug report if the issue persists."
+msgstr "Des donnees du formulaire ManagementForm sont manquantes ou ont ete manipulees. Champs manquants : %(field_names)s. Vous pourriez creer un rapport de bogue si le probleme persiste."
+
+msgid "Many-to-many relationship"
+msgstr "Relation plusieurs a plusieurs"
+
+msgid "Model name"
+msgstr "Nom du modele"
+
+msgid "Models in the %(name)s application"
+msgstr "Modeles de l’application %(name)s"
+
+msgid "More information is available with DEBUG=True."
+msgstr "Des informations plus detaillees sont affichees lorsque la variable DEBUG vaut True."
+
+msgid "Nepali"
+msgstr "Nepalais"
+
+msgid "No %(verbose_name)s found matching the query"
+msgstr "Aucun objet %(verbose_name)s trouve en reponse a la requete"
+
+msgid "No action selected."
+msgstr "Aucune action selectionnee."
+
+msgid "No day specified"
+msgstr "Aucun jour indique"
+
+msgid "No fields changed."
+msgstr "Aucun champ modifie."
+
+msgid "No file was submitted."
+msgstr "Aucun fichier n’a ete soumis."
+
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr "Aucun fichier n’a ete soumis. Verifiez le type d’encodage du formulaire."
+
+msgid "No month specified"
+msgstr "Aucun mois indique"
+
+msgid "No password set."
+msgstr "Aucun mot de passe defini."
+
+msgid "No week specified"
+msgstr "Aucune semaine indiquee"
+
+msgid "No year specified"
+msgstr "Aucune annee indiquee"
+
+msgid "No, take me back"
+msgstr "Non, revenir a la page precedente"
+
+msgid "Norwegian Bokmål"
+msgstr "Norvegien bokmal"
+
+msgid "Norwegian Nynorsk"
+msgstr "Norvegien nynorsk"
+
+msgid "Null characters are not allowed."
+msgstr "Le caractere nul n’est pas autorise."
+
+msgid "One-to-one relationship"
+msgstr "Relation un a un"
+
+msgid "Ossetic"
+msgstr "Ossete"
+
+msgid "PM"
+msgstr "Apres-midi"
+
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr "La page n’est pas la « derniere », elle ne peut pas non plus etre convertie en nombre entier."
+
+msgid "Page not found"
+msgstr "Page non trouvee"
+
+msgid "Password change successful"
+msgstr "Mot de passe modifie avec succes"
+
+msgid "Password changed successfully."
+msgstr "Mot de passe modifie avec succes"
+
+msgid "Password reset"
+msgstr "Reinitialisation du mot de passe"
+
+msgid "Password reset complete"
+msgstr "Mise a jour du mot de passe terminee"
+
+msgid "Password reset confirmation"
+msgstr "Confirmation de mise a jour du mot de passe"
+
+msgid "Password reset on %(site_name)s"
+msgstr "Reinitialisation du mot de passe sur %(site_name)s"
+
+msgid "Password reset sent"
+msgstr "Message de reinitialisation du mot de passe envoye"
+
+msgid "Password reset unsuccessful"
+msgstr "Echec lors de la mise a jour du mot de passe"
+
+msgid "Password-based authentication was disabled."
+msgstr "L'authentification par mot de passe a ete desactivee."
+
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr "Corrigez les donnees en double dans %(field)s qui doit contenir des valeurs uniques."
+
+msgid "Please correct the duplicate data for %(field)s."
+msgstr "Corrigez les donnees en double dans %(field)s."
+
+msgid "Please correct the duplicate data for %(field_name)s which must be unique for the %(lookup)s in %(date_field)s."
+msgstr "Corrigez les donnees en double dans %(field_name)s qui doit contenir des valeurs uniques pour la partie %(lookup)s de %(date_field)s."
+
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "Saisissez un %(username)s et un mot de passe valides. Remarquez que chacun de ces champs est sensible a la casse (differenciation des majuscules/minuscules)."
+
+msgid "Please enter the correct %(username)s and password for a staff account. Note that both fields may be case-sensitive."
+msgstr "Veuillez completer correctement les champs « %(username)s » et « mot de passe » d'un compte autorise. Sachez que les deux champs peuvent etre sensibles a la casse."
+
+msgid "Please enter your new password twice so we can verify you typed it in correctly."
+msgstr "Saisissez deux fois votre nouveau mot de passe afin de verifier qu’il est correctement saisi."
+
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Pour des raisons de securite, saisissez votre ancien mot de passe puis votre nouveau mot de passe a deux reprises afin de verifier qu’il est correctement saisi."
+
+msgid "Popup closing…"
+msgstr "Fenetre en cours de fermeture…"
+
+msgid "Raw binary data"
+msgstr "Donnees binaires brutes"
+
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "Les mots de passe ne sont jamais stockes de maniere brute, il n'est donc pas possible de les voir."
+
+msgid "Recent actions"
+msgstr "Actions recentes"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Requis. 150 caracteres maximum. Uniquement des lettres, nombres et les caracteres « @ », « . », « + », « - » et « _ »."
+
+msgid "Reset my password"
+msgstr "Reinitialiser mon mot de passe"
+
+msgid "Reset password"
+msgstr "Reinitialiser le mot de passe"
+
+msgid "Run the selected action"
+msgstr "Executer l’action selectionnee"
+
+msgid "Scottish Gaelic"
+msgstr "Gaelique ecossais"
+
+msgid "Select %s"
+msgstr "Selectionnez %s"
+
+msgid "Select %s to change"
+msgstr "Selectionnez l’objet %s a changer"
+
+msgid "Select %s to view"
+msgstr "Selectionnez l’objet %s a afficher"
+
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "Selectionnez un choix valide. %(value)s n’en fait pas partie."
+
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr "Selectionnez un choix valide. Ce choix ne fait pas partie de ceux disponibles."
+
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "Selectionner tous les %(total_count)s %(module_name)s"
+
+msgid "Select all objects on this page for an action"
+msgstr "Selectionner tous les objets de cette page en vue d’une action"
+
+msgid "Set password"
+msgstr "Definir un mot de passe"
+
+msgid "Set password: %s"
+msgstr "Definir un mot de passe : %s"
+
+msgid "Sidebar"
+msgstr "Barre laterale"
+
+msgid "Simplified Chinese"
+msgstr "Chinois simplifie"
+
+msgid "Slovenian"
+msgstr "Slovene"
+
+msgid "Slug (up to %(max_length)s)"
+msgstr "Slug (jusqu'a %(max_length)s car.)"
+
+msgid "Something’s wrong with your database installation. Make sure the appropriate database tables have been created, and make sure the database is readable by the appropriate user."
+msgstr "L’installation de votre base de donnees est incorrecte. Verifiez que les tables utiles ont ete creees, et que la base est accessible par l’utilisateur concerne."
+
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Priorite de tri : %(priority_number)s"
+
+msgid "Specific permissions for this user."
+msgstr "Permissions specifiques a cet utilisateur."
+
+msgid "Start typing to filter…"
+msgstr "Ecrivez ici pour filtrer…"
+
+msgid "String (unlimited)"
+msgstr "Chaine de caracteres (illimitee)"
+
+msgid "String (up to %(max_length)s)"
+msgstr "Chaine de caracteres (jusqu'a %(max_length)s)"
+
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "La suppression de %(count)d %(items)s a reussi."
+
+msgid "Summary"
+msgstr "Resume"
+
+msgid "Swedish"
+msgstr "Suedois"
+
+msgid "Telugu"
+msgstr "Telougou"
+
+msgid "Thai"
+msgstr "Thai"
+
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Merci pour le temps que vous avez accorde a ce site aujourd’hui."
+
+msgid "That page contains no results"
+msgstr "Cette page ne contient aucun resultat"
+
+msgid "That page number is less than 1"
+msgstr "Ce numero de page est plus petit que 1"
+
+msgid "That page number is not an integer"
+msgstr "Ce numero de page n’est pas un nombre entier"
+
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "L’objet %(name)s « %(obj)s » a ete supprime avec succes."
+
+msgid "The %(site_name)s team"
+msgstr "L’equipe %(site_name)s"
+
+msgid "The inline value did not match the parent instance."
+msgstr "La valeur en ligne ne correspond pas a l’instance parente."
+
+msgid "The install worked successfully! Congratulations!"
+msgstr "L’installation s’est deroulee avec succes. Felicitations !"
+
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr "Le nombre de jours doit etre entre {min_days} et {max_days}."
+
+msgid "The password reset link was invalid, possibly because it has already been used.  Please request a new password reset."
+msgstr "Le lien de mise a jour du mot de passe n’etait pas valide, probablement en raison de sa precedente utilisation. Veuillez renouveler votre demande de mise a jour de mot de passe."
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "L'objet {name} « {obj} » a ete ajoute avec succes."
+
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "L’objet {name} « {obj} » a ete ajoute avec succes. Vous pouvez ajouter un autre objet « {name} » ci-dessous."
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "L’objet {name} « {obj} » a ete modifie avec succes."
+
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "L’objet {name} « {obj} » a ete modifie avec succes. Vous pouvez ajouter un autre objet {name} ci-dessous."
+
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "L’objet {name} « {obj} » a ete modifie avec succes. Vous pouvez l’editer a nouveau ci-dessous."
+
+msgid "There’s been an error. It’s been reported to the site administrators via email and should be fixed shortly. Thanks for your patience."
+msgstr "Une erreur est survenue. Elle a ete transmise par courriel aux administrateurs du site et sera corrigee dans les meilleurs delais. Merci pour votre patience."
+
+msgid "This field cannot be blank."
+msgstr "Ce champ ne peut pas etre vide."
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Cet objet n’a pas d’historique de modification. Il n’a probablement pas ete ajoute au moyen de ce site d’administration."
+
+msgid "This password is entirely numeric."
+msgstr "Ce mot de passe est entierement numerique."
+
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Ce mot de passe est trop court. Il doit contenir au minimum %d caractere."
+msgstr[1] "Ce mot de passe est trop court. Il doit contenir au minimum %d caracteres."
+msgstr[2] "Ce mot de passe est trop court. Il doit contenir au minimum %d caracteres."
+
+msgid "This year"
+msgstr "Cette annee"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Changer de theme (actuellement : automatique)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Changer de theme (actuellement : sombre)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Changer de theme (actuellement : clair)"
+
+msgid "Topics, references, &amp; how-to’s"
+msgstr "Thematiques, references et guides pratiques"
+
+msgid "Turkmen"
+msgstr "Turkmene"
+
+msgid "Upload a valid image. The file you uploaded was either not an image or a corrupted image."
+msgstr "Televersez une image valide. Le fichier que vous avez transfere n’est pas une image ou bien est corrompu."
+
+msgid "Uyghur"
+msgstr "Ouighour"
+
+msgid "Venezuelan Spanish"
+msgstr "Espagnol venezuelien"
+
+msgid "View selected %(model)s"
+msgstr "Afficher l'objet %(model)s selectionne"
+
+msgid "We’re sorry, but the requested page could not be found."
+msgstr "Nous sommes desoles, mais la page demandee est introuvable."
+
+msgid "We’ve emailed you instructions for setting your password, if an account exists with the email you entered. You should receive them shortly."
+msgstr "Nous vous avons envoye par courriel les instructions pour changer de mot de passe, pour autant qu’un compte existe avec l’adresse que vous avez indiquee. Vous devriez recevoir rapidement ce message."
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "Indique si cet utilisateur pourra s'authentifier avec un mot de passe ou pas. Si ce n'est pas le cas, il est possible que l'authentification puisse tout de meme se faire par d'autres procedes, comme l'authentification unique (Single Sign-On) ou LDAP."
+
+msgid "Yes, I’m sure"
+msgstr "Oui, je suis sur"
+
+msgid "You are authenticated as %(username)s, but are not authorized to access this page. Would you like to login to a different account?"
+msgstr "Vous etes authentifie sous le nom %(username)s, mais vous n’etes pas autorise a acceder a cette page. Souhaitez-vous vous connecter avec un autre compte utilisateur ?"
+
+msgid "You are seeing this message because this HTTPS site requires a “Referer header” to be sent by your web browser, but none was sent. This header is required for security reasons, to ensure that your browser is not being hijacked by third parties."
+msgstr "Vous voyez ce message parce que ce site HTTPS exige que le navigateur web envoie un en-tete « Referer », ce qu’il n'a pas fait. Cet en-tete est exige pour des raisons de securite, afin de s’assurer que le navigateur n’ait pas ete pirate par un intervenant externe."
+
+msgid "You are seeing this message because this site requires a CSRF cookie when submitting forms. This cookie is required for security reasons, to ensure that your browser is not being hijacked by third parties."
+msgstr "Vous voyez ce message parce que ce site exige la presence d’un cookie CSRF lors de l’envoi de formulaires. Ce cookie est necessaire pour des raisons de securite, afin de s’assurer que le navigateur n’ait pas ete pirate par un intervenant externe."
+
+msgid "You are seeing this page because <a href=\"https://docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" target=\"_blank\" rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not configured any URLs."
+msgstr "Vous voyez cette page parce que votre fichier de reglages contient <a href=\"https://docs.djangoproject.com/fr/%(version)s/ref/settings/#debug\" target=\"_blank\" rel=\"noopener\">DEBUG=True</a> et que vous n’avez pas encore configure d’URL."
+
+msgid "You may edit it again below."
+msgstr "Vous pouvez l’editer a nouveau ci-dessous."
+
+msgid "You're receiving this email because you requested a password reset for your user account at %(site_name)s."
+msgstr "Vous recevez ce message en reponse a votre demande de reinitialisation du mot de passe de votre compte sur %(site_name)s."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Votre mot de passe ne peut pas etre un mot de passe couramment utilise."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Votre mot de passe ne peut pas etre entierement numerique."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Votre mot de passe ne peut pas trop ressembler a vos autres informations personnelles."
+
+msgid "Your password has been set.  You may go ahead and log in now."
+msgstr "Votre mot de passe a ete defini. Vous pouvez maintenant vous authentifier."
+
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Votre mot de passe doit contenir au minimum %(min_length)d caractere."
+msgstr[1] "Votre mot de passe doit contenir au minimum %(min_length)d caracteres."
+msgstr[2] "Votre mot de passe doit contenir au minimum %(min_length)d caracteres."
+
+msgid "Your password was changed."
+msgstr "Votre mot de passe a ete modifie."
+
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr "aout"
+
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr "dec."
+
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr "fev."
+
+msgctxt "alt. month"
+msgid "August"
+msgstr "Aout"
+
+msgctxt "alt. month"
+msgid "December"
+msgstr "Decembre"
+
+msgctxt "alt. month"
+msgid "February"
+msgstr "Fevrier"
+
+msgid "aug"
+msgstr "aou"
+
+msgid "checksum"
+msgstr "somme de controle"
+
+msgid "dec"
+msgstr "dec"
+
+msgid "email address"
+msgstr "adresse electronique"
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "entree"
+msgstr[1] "entrees"
+msgstr[2] "entrees"
+
+msgid "feb"
+msgstr "fev"
+
+msgid "first name"
+msgstr "prenom"
+
+msgid "iterations"
+msgstr "iterations"
+
+msgid "last login"
+msgstr "derniere connexion"
+
+msgid "log entries"
+msgstr "entrees d’historique"
+
+msgid "log entry"
+msgstr "entree d’historique"
+
+msgid "memory cost"
+msgstr "cout memoire"
+
+msgid "object repr"
+msgstr "representation de l’objet"
+
+msgid "p.m."
+msgstr "apres-midi"
+
+msgid "parallelism"
+msgstr "parallelisme"
+
+msgid "python model class name"
+msgstr "nom de la classe python du modele"
+
+msgid "session data"
+msgstr "donnees de session"
+
+msgid "session key"
+msgstr "cle de session"
+
+msgid "staff status"
+msgstr "statut equipe"
+
+msgid "time cost"
+msgstr "cout temps"
+
+msgid "variety"
+msgstr "variete"
+
+msgid "yes,no,maybe"
+msgstr "oui,non,peut-etre"
+
+msgid "“%(value)s” value must be a decimal number."
+msgstr "La valeur « %(value)s » doit etre un nombre decimal."
+
+msgid "“%(value)s” value must be a float."
+msgstr "La valeur « %(value)s » doit etre un nombre a virgule flottante."
+
+msgid "“%(value)s” value must be an integer."
+msgstr "La valeur « %(value)s » doit etre un nombre entier."
+
+msgid "“%(value)s” value must be either None, True or False."
+msgstr "La valeur « %(value)s » doit etre None (vide), True (vrai) ou False (faux)."
+
+msgid "“%(value)s” value must be either True or False."
+msgstr "La valeur « %(value)s » doit etre soit True (vrai), soit False (faux)."
+
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr "La valeur « %(value)s » doit etre True (vrai), False (faux) ou None (vide)."

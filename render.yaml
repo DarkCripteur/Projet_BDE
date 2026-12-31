@@ -1,0 +1,19 @@
+# Mise en ligne sur Render. Les valeurs secretes se saisissent dans Render.
+services:
+  - type: web
+    name: bde-vote
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: develop
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi --workers 1 --threads 4 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

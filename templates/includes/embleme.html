@@ -1,0 +1,6 @@
+{# Logo d'une liste, ou son initiale si elle n'a pas encore de logo. #}
+{% if liste.logo %}
+    <img class="embleme {{ taille }}" src="{{ liste.logo.url }}" alt="">
+{% else %}
+    <span class="embleme {{ taille }}" aria-hidden="true">{{ liste.nom_liste|first|upper }}</span>
+{% endif %}

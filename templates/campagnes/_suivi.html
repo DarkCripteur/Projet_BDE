@@ -1,0 +1,14 @@
+{# Etapes de l'historique, de la plus recente a la plus ancienne. #}
+{% if suivi %}
+    <ol class="suivi">
+        {% for evenement in suivi %}
+            <li class="etape-{{ evenement.etape }}">
+                <i class="bi bi-{% if evenement.etape == 'soumission' %}send{% elif evenement.etape == 'correction' %}exclamation-lg{% elif evenement.etape == 'refus' %}x-lg{% else %}check-lg{% endif %}"></i>
+                <div><strong>{{ evenement.get_etape_display }}</strong><p>{{ evenement.message }}</p></div>
+                <time datetime="{{ evenement.date|date:'c' }}">{{ evenement.date|date:"d/m/Y a H:i" }}</time>
+            </li>
+        {% endfor %}
+    </ol>
+{% else %}
+    <p class="discret mb-0">Rien pour le moment. Commencez par completer la fiche de votre liste.</p>
+{% endif %}

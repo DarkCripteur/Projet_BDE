@@ -1,0 +1,45 @@
+{# Fiche d'une election : etapes, actions et liste electorale (elections/admin.py). #}
+{% extends "admin/change_form.html" %}
+
+{% block content %}
+{% if original %}
+    <ol class="etapes" aria-label="Etapes de l'election">
+        {% for etape in etapes %}
+            <li class="{{ etape.etat }}" {% if etape.etat == "actuelle" %}aria-current="step"{% endif %}>{{ etape.nom }}</li>
+        {% endfor %}
+    </ol>
+
+    <div class="deux-colonnes">
+        <section class="panneau">
+            {% if action %}
+                <h2>{{ action.texte }}</h2>
+                <p>{{ action.aide }}</p>
+                {% if action.statut == "vote_ouvert" and not nb_listes %}
+                    <p class="alerte">Aucune liste n'est validee : les etudiants ne pourraient voter que blanc.</p>
+                {% endif %}
+                {% url 'elections:changer_etape' original.pk action.statut as adresse %}
+                {% include "admin/confirmation.html" with bouton=action.texte texte=action.aide %}
+            {% else %}
+                <h2>{{ original.get_statut_display }}</h2>
+                <p>Les chiffres se trouvent dans la page de depouillement.</p>
+                <a class="action" href="{% url 'resultats:administration' original.pk %}">Voir le depouillement</a>
+            {% endif %}
+        </section>
+
+        <section class="panneau">
+            <h2>Liste electorale</h2>
+            <p><strong>{{ participation.votants }}</strong> votant(s) sur <strong>{{ participation.inscrits }}</strong> inscrit(s),
+               soit {{ participation.taux|floatformat:"-2" }} %. Listes validees : <strong>{{ nb_listes }}</strong>.</p>
+            <a class="action action-claire" href="{% url 'admin:elections_inscriptionelectorale_changelist' %}?election__id__exact={{ original.pk }}">Voir les electeurs</a>
+            {% if not original.est_depouillable %}
+                <a class="action action-claire" href="{% url 'elections:importer' original.pk %}">Importer un fichier</a>
+                <form method="post" action="{% url 'elections:inscrire_etudiants' original.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="action action-claire">Inscrire tous les etudiants</button>
+                </form>
+            {% endif %}
+        </section>
+    </div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

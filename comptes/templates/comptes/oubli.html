@@ -1,0 +1,17 @@
+{# Mot de passe oublie : demande du lien. Route : comptes/urls.py. #}
+{% extends "base_public.html" %}
+
+{% block title %}Mot de passe oublie{% endblock %}
+
+{% block content %}
+<div class="connexion-carte mx-auto">
+    <h1>Mot de passe oublie</h1>
+    <p>Indiquez l'adresse e-mail de votre compte. Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+    <form method="post">
+        {% csrf_token %}
+        {% include "includes/formulaire.html" %}
+        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-envelope"></i> Recevoir le lien</button>
+    </form>
+    <p class="discret mt-4 mb-0">Votre compte n'a pas d'adresse e-mail ? Demandez un nouveau mot de passe a l'administration.</p>
+</div>
+{% endblock %}

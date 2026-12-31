@@ -1,0 +1,9 @@
+{% extends "admin/change_list.html" %}
+{# Listes de l'admin. Sur telephone, un bouton mene aux filtres places sous la liste. #}
+
+{% block content_title %}<h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>{% endblock %}
+
+{% block search %}
+{{ block.super }}
+{% if cl.has_filters %}<a class="action action-claire vers-filtres" href="#changelist-filter"><i class="bi bi-funnel"></i> Filtrer</a>{% endif %}
+{% endblock %}

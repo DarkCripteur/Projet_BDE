@@ -1,0 +1,189 @@
+/*
+ * Habillage de l'admin de Django pour BDE-Vote.
+ * On change surtout ses variables : une mise a jour de Django ne casse rien.
+ */
+
+:root, html[data-theme="light"], html[data-theme="auto"] {
+    --primary: var(--bleu);
+    --secondary: var(--bleu);
+    --accent: lightskyblue;
+    --primary-fg: white;
+    --body-fg: color-mix(in oklab, midnightblue 45%, darkslategray);
+    --body-bg: color-mix(in oklab, aliceblue 60%, white);
+    --body-quiet-color: dimgray;
+    --body-medium-color: darkslategray;
+    --body-loud-color: var(--marine);
+    --breadcrumbs-bg: transparent;
+    --breadcrumbs-fg: slategray;
+    --breadcrumbs-link-fg: var(--vif);
+    --link-fg: var(--vif);
+    --link-hover-color: var(--marine);
+    --link-selected-fg: var(--marine);
+    --hairline-color: var(--trait);
+    --border-color: var(--trait);
+    --error-fg: firebrick;
+    --darkened-bg: aliceblue;
+    --selected-bg: var(--ciel);
+    --selected-row: cornsilk;
+    --button-bg: var(--bleu);
+    --button-hover-bg: var(--marine);
+    --default-button-bg: var(--bleu);
+    --default-button-hover-bg: var(--marine);
+    --delete-button-bg: firebrick;
+    --delete-button-hover-bg: darkred;
+    --object-tools-bg: var(--bleu);
+    --object-tools-hover-bg: var(--marine);
+    --font-family-primary: Archivo, "Segoe UI", Arial, sans-serif;
+}
+
+body { font-size: 0.95rem; }
+
+#container { height: auto; min-width: 0; min-height: 100vh; }
+#container > nav { padding: 1.2rem 2rem 0; }
+.breadcrumbs { padding: 0; }
+.main > .content { min-width: 0; max-width: none; flex: 1 1 0; }
+#content { padding: 1.4rem 2rem 3rem; }
+#content h1 { margin-bottom: 1.4rem; color: var(--marine); font-size: 1.9rem; font-weight: 750; letter-spacing: -0.018em; }
+#content h1 .bi { color: var(--vif); }
+#content h2 { color: var(--marine); font-weight: 700; }
+
+/* Cartes du tableau de bord */
+
+.dashboard #content { width: auto; }
+
+:is(.acces, .compteurs, .mesures) { display: grid; margin: 0 0 1.2rem; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+
+.acces { padding: 0; }
+
+:is(.acces a, .compteurs a, .mesures > div, .panneau) {
+    border: 1px solid var(--trait);
+    border-radius: 0.8rem;
+    background: white;
+}
+
+.acces a { display: grid; padding: 1rem; color: var(--marine); font-weight: 600; gap: 0.3rem; justify-items: center; text-align: center; text-decoration: none; }
+.acces .bi { color: var(--vif); font-size: 1.5rem; }
+.compteurs a { display: flex; align-items: center; gap: 1rem; padding: 1.1rem; color: dimgray; text-decoration: none; }
+.compteurs .bi { display: grid; width: 3rem; height: 3rem; border-radius: 0.7rem; background: var(--ciel); color: var(--vif); font-size: 1.4rem; place-items: center; }
+.compteurs strong { display: block; color: var(--marine); font-size: 1.5rem; line-height: 1.2; }
+:is(.acces, .compteurs) a:hover { border-color: var(--vif); }
+
+.mesures > div { padding: 0.9rem 1.1rem; }
+.mesures dt { color: dimgray; font-weight: 500; }
+.mesures dd { margin: 0; color: var(--marine); font-size: 1.35rem; font-weight: 750; }
+
+.panneau { margin-bottom: 1.2rem; padding: 1.3rem 1.4rem; }
+.panneau h2 { margin: 0 0 0.6rem; font-size: 1.12rem; }
+.panneau p { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.55; }
+.panneau .mesures { margin: 1rem 0 0; }
+.panneau form:not(.panneau) { display: inline-block; }
+.panneau-titre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.panneau-titre h2 { margin: 0; }
+.deux-colonnes { display: grid; gap: 0 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+
+/* Graphiques en barres du tableau de bord. */
+.barres { margin: 1rem 0 0; }
+.barres > div { display: grid; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; grid-template-columns: 9rem 1fr 4.5rem; }
+.barres :is(dt, dd) { margin: 0; color: var(--marine); font-weight: 600; }
+.barres dd:first-of-type { overflow: hidden; height: 1.3rem; border-radius: 0.3rem; background: var(--ciel); }
+.barres dd span { display: block; height: 100%; border-radius: 0.3rem; background: royalblue; }
+
+/* Fenetre de confirmation (attribut HTML popover). */
+.fenetre { width: min(28rem, calc(100% - 2rem)); box-sizing: border-box; margin: auto; padding: 1.5rem; border: 0; border-radius: 0.9rem; background: white; }
+.fenetre::backdrop { background: color-mix(in oklab, midnightblue 55%, transparent); }
+
+.a-valider { margin: 0; padding: 0; }
+.a-valider li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; padding: 0.6rem 0; border-top: 1px solid var(--trait); font-size: 0.95rem; list-style: none; }
+.a-valider li:first-child { border-top: 0; }
+.a-valider .bi { color: var(--vif); font-size: 1.2rem; }
+.a-valider strong { display: block; color: var(--marine); }
+#content .a-valider .action { margin: 0 0 0 auto; }
+
+#content a.action, #content button.action {
+    display: inline-block;
+    margin: 0 0.3rem 0.3rem 0;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--bleu);
+    border-radius: 0.5rem;
+    background: var(--bleu);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+#content a.action:is(:hover, :focus-visible), #content button.action:hover { border-color: var(--marine); background: var(--marine); color: white; }
+#content a.action-claire, #content button.action-claire { border-color: var(--trait); background: white; color: var(--bleu); }
+#content a.action-claire:is(:hover, :focus-visible), #content button.action-claire:hover { border-color: var(--bleu); background: var(--ciel); color: var(--bleu); }
+#content button.action-valider { border-color: darkgreen; background: darkgreen; }
+#content button.action-refuser { border-color: firebrick; background: white; color: firebrick; }
+#content button.action-refuser:hover { background: firebrick; color: white; }
+
+.decisions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1.2rem 0; padding: 1rem 1.2rem; border-radius: 0.7rem; background: var(--ciel); }
+.decisions strong { margin-right: 0.6rem; color: var(--marine); }
+.alerte { padding: 0.8rem 1rem; border-radius: 0.6rem; background: cornsilk; color: saddlebrown; font-weight: 600; }
+
+.etapes { display: grid; margin: 0 0 1.4rem; padding: 0; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.etapes li { padding: 0.6rem 0 0; border-top: 4px solid var(--trait); color: dimgray; list-style: none; }
+.etapes .passee { border-color: var(--vif); color: var(--marine); }
+.etapes .actuelle { border-color: var(--vif); color: var(--marine); font-weight: 750; }
+
+/* Listes et formulaires de Django */
+
+.module h2, .module caption, .inline-group h2 { background: var(--marine); color: white !important; font-size: 0.95rem; font-weight: 650; }
+.module h2, .inline-group h2, .module caption { border-radius: 0.6rem 0.6rem 0 0; }
+#content .module h2, #content .inline-group h2 { padding: 0.7rem 1rem; }
+fieldset { min-width: 0; }
+fieldset.module, .inline-group .tabular, #changelist .results { border: 1px solid var(--trait); border-radius: 0.7rem; background: white; }
+#changelist .results table { width: 100%; }
+#changelist .results .field-titre { min-width: 9rem; }
+#changelist table :is(thead th, td.nowrap) { white-space: normal; }
+#content-main fieldset .form-row { padding: 0.9rem 1rem; }
+#changelist #toolbar { border-radius: 0.6rem; background: white; }
+#changelist-filter { border-radius: 0.7rem; background: white; }
+#changelist-filter > h2 { background: none; color: var(--marine) !important; }
+
+input:is([type="text"], [type="password"], [type="email"], [type="search"], [type="datetime-local"], [type="number"]), .vTextField, textarea, select {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.75rem !important;
+    border: 1px solid var(--trait) !important;
+    border-radius: 0.5rem !important;
+    background-color: white !important;
+}
+
+select { min-width: 12rem; }
+input[type="submit"], .button { border-radius: 0.5rem !important; font-weight: 650 !important; }
+.submit-row { border-radius: 0.7rem !important; background: white !important; }
+.submit-row a.deletelink, .submit-row a.closelink { border-radius: 0.5rem !important; }
+.object-tools { display: flex; float: none; justify-content: flex-end; margin: 0 0 0.8rem; }
+.object-tools li { height: auto; }
+#content .object-tools a { padding: 0.45rem 1rem; border-radius: 0.5rem; font-size: 0.88rem; font-weight: 650; text-transform: none; }
+#content .object-tools a.addlink { padding-right: 2rem; background-position: right 0.7rem center; }
+#content :is(.form-row, .tabular) :is(label, input, select, textarea, .readonly) { font-size: 0.92rem; }
+#changelist .results :is(td, th) { padding-block: 0.6rem; font-size: 0.88rem; }
+#content :is(.help, .form-row div.help) { font-size: 0.82rem; }
+.inline-group .tabular { overflow-x: auto; }
+.inline-group .tabular .vTextField { width: 100%; min-width: 9rem; }
+ul.messagelist li { margin: 1rem 2rem 0; border-radius: 0.6rem; }
+ul.messagelist li:is(.error, .danger) { background-color: mistyrose; }
+.readonly img { max-width: 8rem; }
+
+/* Tableaux et formulaires partages avec le site */
+.tableau { width: 100%; border: 0; }
+.tableau :is(th, td) { padding: 0.7rem 0.6rem; font-size: 0.95rem; }
+.tableau .nombre { font-variant-numeric: tabular-nums; text-align: right; }
+.champ { margin-bottom: 1rem; }
+.champ label { display: block; margin-bottom: 0.4rem; font-weight: 650; }
+.champ .aide { margin-top: 0.3rem; color: dimgray; }
+.erreur, .alert-danger { color: firebrick; font-weight: 600; }
+
+@media (max-width: 1023px) {
+    .main { display: block; }
+    #container > nav { padding-inline: 1rem; }
+    #content { padding: 1rem 1rem 2.5rem; }
+    #content :is(input, select, textarea) { max-width: 100%; box-sizing: border-box; }
+    #changelist .changelist-form-container { min-width: 0; }
+    #content .aligned .form-row > div { width: 100%; }
+}

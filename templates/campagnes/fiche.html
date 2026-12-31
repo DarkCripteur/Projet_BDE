@@ -1,0 +1,38 @@
+{# Fiche d'une liste : membres et directeur. Vue : fiche_liste. #}
+{% extends "base_espace.html" %}
+
+{% block title %}{{ candidature.nom_liste }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'campagnes:liste' %}" class="retour"><i class="bi bi-arrow-left"></i> Retour aux listes</a>
+{% include "campagnes/_affiche.html" %}
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-8">
+        <section class="card h-100"><div class="card-body">
+            <h2>Les membres de la liste</h2>
+            <div class="row g-3">
+                {% for membre in candidature.membres.all %}
+                    <div class="col-sm-6 d-flex align-items-center gap-3">
+                        <span class="avatar avatar-clair" aria-hidden="true">{{ membre.nom_complet|first|upper }}</span>
+                        <div><strong>{{ membre.nom_complet }}</strong><br><span class="discret">{{ membre.fonction }}</span></div>
+                    </div>
+                {% empty %}
+                    <p class="discret mb-0">La liste n'a pas encore presente ses membres.</p>
+                {% endfor %}
+            </div>
+        </div></section>
+    </div>
+    <div class="col-lg-4">
+        <section class="card h-100"><div class="card-body">
+            <h2>Directeur de campagne</h2>
+            <p>{{ candidature.directeur.nom_affiche }}</p>
+            {% if candidature.programme.est_public %}
+                <a href="{% url 'campagnes:programme' candidature.pk %}" class="btn btn-primary w-100"><i class="bi bi-book"></i> Voir le programme</a>
+            {% else %}
+                <p class="discret mb-0">Le programme sera visible apres sa validation.</p>
+            {% endif %}
+        </div></section>
+    </div>
+</div>
+{% endblock %}

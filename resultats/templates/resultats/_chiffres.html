@@ -1,0 +1,7 @@
+{# Participation, votants et votes blancs. Inclus dans publics.html. #}
+<dl class="chiffres-cles">
+    <div><dt>Participation</dt><dd>{{ participation|floatformat:"-2" }} %</dd></div>
+    <div><dt>Votants sur {{ total_inscrits }} inscrits</dt><dd>{{ total_votants }}</dd></div>
+    <div><dt>Suffrages exprimes</dt><dd>{{ total_exprimes }}</dd></div>
+    <div><dt>Votes blancs</dt><dd>{{ total_blancs }}</dd></div>
+</dl>

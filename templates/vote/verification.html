@@ -1,0 +1,19 @@
+{# Etape 2 du vote : relire et confirmer. Vue : voter. #}
+{% extends "base_espace.html" %}
+
+{% block title %}Verifier mon vote{% endblock %}
+
+{% block content %}
+<section class="recu py-4">
+    <i class="bi bi-question-circle"></i>
+    <h1 class="mt-3">Confirmer votre vote ?</h1>
+    <div class="reference">Votre choix <strong>{{ choix }}</strong></div>
+    <p>Votre vote est definitif : vous ne pourrez plus le modifier.</p>
+    <form method="post" class="actions justify-content-center">
+        {% csrf_token %}
+        <input type="hidden" name="choix" value="{{ form.cleaned_data.choix }}">
+        <button type="submit" name="confirme" value="oui" class="btn btn-primary btn-lg"><i class="bi bi-check-lg"></i> Oui, je vote</button>
+        <a class="btn btn-outline-primary btn-lg" href="{% url 'vote:voter' %}">Revoir mon choix</a>
+    </form>
+</section>
+{% endblock %}

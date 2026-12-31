@@ -1,0 +1,14 @@
+{# Fiche d'une liste ou d'un programme, avec les boutons de decision (campagnes/admin.py). #}
+{% extends "admin/change_form.html" %}
+
+{% block submit_buttons_bottom %}
+{% if decisions %}
+    <div class="decisions">
+        <strong>Votre decision</strong>
+        {% for decision in decisions %}
+            <button type="submit" name="{{ decision.nom }}" value="oui" class="action action-{{ decision.style }}">{{ decision.texte }}</button>
+        {% endfor %}
+    </div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
