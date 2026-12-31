@@ -11,7 +11,17 @@
     <h1 class="card-title">{{ candidature.nom_liste }}</h1>
     <p class="lead">{{ candidature.slogan }}</p>
     <p class="mb-1"><strong>Directeur de campagne :</strong> {{ candidature.directeur.get_full_name|default:candidature.directeur.username }}</p>
-        {% if candidature.programme.statut_validation == "valide" %}
+
+    {% if candidature.membres.all %}
+      <h2 class="h5 mt-3">Membres</h2>
+      <ul>
+        {% for m in candidature.membres.all %}
+          <li>{{ m.nom }}{% if m.poste %} : {{ m.poste }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if candidature.programme.statut_validation == "valide" %}
       <a href="{% url 'campagnes:programme' candidature.pk %}" class="btn btn-primary mt-3">Voir le programme</a>
     {% endif %}
   </div>

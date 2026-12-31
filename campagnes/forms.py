@@ -1,6 +1,7 @@
 from django import forms
+from django.forms import inlineformset_factory
 
-from .models import Candidature, Programme
+from .models import Candidature, MembreListe, Programme
 
 
 class CandidatureForm(forms.ModelForm):
@@ -12,6 +13,15 @@ class CandidatureForm(forms.ModelForm):
             "slogan": "Slogan",
             "logo": "Logo",
         }
+
+
+MembreFormSet = inlineformset_factory(
+    Candidature,
+    MembreListe,
+    fields=["nom", "poste"],
+    extra=3,
+    can_delete=True,
+)
 
 
 class NouvelleCandidatureForm(forms.ModelForm):

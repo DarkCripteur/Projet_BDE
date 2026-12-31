@@ -3,7 +3,12 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import CandidatureForm, NouvelleCandidatureForm, ProgrammeForm
+from .forms import (
+    CandidatureForm,
+    MembreFormSet,
+    NouvelleCandidatureForm,
+    ProgrammeForm,
+)
 from .models import Candidature, Programme
 
 
@@ -54,22 +59,30 @@ def ma_liste(request):
         if not modifiable:
             raise PermissionDenied
         form = CandidatureForm(request.POST, request.FILES, instance=candidature)
-        if form.is_valid():
+        formset = MembreFormSet(request.POST, instance=candidature)
+        if form.is_valid() and formset.is_valid():
             candidature = form.save(commit=False)
             if "soumettre" in request.POST:
                 candidature.statut = Candidature.Statut.SOUMISE
             else:
                 candidature.statut = Candidature.Statut.BROUILLON
             candidature.save()
+            formset.save()
             messages.success(request, "Votre liste a été enregistrée.")
             return redirect("campagnes:ma_liste")
     else:
         form = CandidatureForm(instance=candidature)
+        formset = MembreFormSet(instance=candidature)
 
     return render(
         request,
         "campagnes/ma_liste.html",
-        {"form": form, "candidature": candidature, "modifiable": modifiable},
+        {
+            "form": form,
+            "formset": formset,
+            "candidature": candidature,
+            "modifiable": modifiable,
+        },
     )
 
 
@@ -103,6 +116,23 @@ def mon_programme(request):
         "campagnes/mon_programme.html",
         {"form": form, "programme": programme, "modifiable": modifiable},
     )
+
+
+@login_required
+def nouvelle_liste(request):
+    if request.user.role != "admin":
+        raise PermissionDenied
+
+    if request.method == "POST":
+        form = NouvelleCandidatureForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "La liste a été enregistrée.")
+            return redirect("campagnes:nouvelle_liste")
+    else:
+        form = NouvelleCandidatureForm()
+
+    return render(request, "campagnes/nouvelle_liste.html", {"form": form})
 
 
 @login_required
@@ -156,21 +186,3 @@ def validation(request):
         "campagnes/validation.html",
         {"candidatures": candidatures, "programmes": programmes},
     )
-
-
-
-@login_required
-def nouvelle_liste(request):
-    if request.user.role != "admin":
-        raise PermissionDenied
-
-    if request.method == "POST":
-        form = NouvelleCandidatureForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "La liste a été enregistrée.")
-            return redirect("campagnes:nouvelle_liste")
-    else:
-        form = NouvelleCandidatureForm()
-
-    return render(request, "campagnes/nouvelle_liste.html", {"form": form})

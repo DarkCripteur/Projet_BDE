@@ -1,6 +1,6 @@
 from django.conf import settings
-from django.db import models
 from django.core.validators import FileExtensionValidator
+from django.db import models
 
 
 class Candidature(models.Model):
@@ -41,7 +41,16 @@ class Candidature(models.Model):
     def __str__(self):
         return f"{self.nom_liste} ({self.election})"
 
-   
+
+class MembreListe(models.Model):
+    candidature = models.ForeignKey(
+        Candidature, on_delete=models.CASCADE, related_name="membres"
+    )
+    nom = models.CharField(max_length=100)
+    poste = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return f"{self.nom} ({self.candidature.nom_liste})"
 
 
 class Programme(models.Model):
