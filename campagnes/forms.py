@@ -14,6 +14,17 @@ class CandidatureForm(forms.ModelForm):
         }
 
 
+class NouvelleCandidatureForm(forms.ModelForm):
+    class Meta:
+        model = Candidature
+        fields = ["election", "nom_liste", "directeur"]
+        labels = {
+            "election": "Élection",
+            "nom_liste": "Nom de la liste",
+            "directeur": "Directeur de campagne",
+        }
+
+
 class ProgrammeForm(forms.ModelForm):
     class Meta:
         model = Programme

@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import CandidatureForm, ProgrammeForm
+from .forms import CandidatureForm, NouvelleCandidatureForm, ProgrammeForm
 from .models import Candidature, Programme
 
 
@@ -156,3 +156,21 @@ def validation(request):
         "campagnes/validation.html",
         {"candidatures": candidatures, "programmes": programmes},
     )
+
+
+
+@login_required
+def nouvelle_liste(request):
+    if request.user.role != "admin":
+        raise PermissionDenied
+
+    if request.method == "POST":
+        form = NouvelleCandidatureForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "La liste a été enregistrée.")
+            return redirect("campagnes:nouvelle_liste")
+    else:
+        form = NouvelleCandidatureForm()
+
+    return render(request, "campagnes/nouvelle_liste.html", {"form": form})
